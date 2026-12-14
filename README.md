@@ -1,5 +1,7 @@
 # Accessibility Audit Skill
 
-Public, provider-neutral Agent Skill for digital accessibility auditing. The full corporate edition, client guidelines, live wiki URL and real audit evidence must remain in a private workspace. No credentials or client data belong here.
+Public sanitized starter derived from the corporate v10 Agent Skill. Includes modular routing, quick pre-triage, comprehensive Jira post-triage and private Wiki configuration. The full corporate edition is distributed separately and must not be committed to this public repository.
 
-The installable directory is `.agents/skills/a11y-audit/`. See the accompanying deployment and pilot documentation once installed.
+- [Skill](.agents/skills/a11y-audit/SKILL.md)
+- [Deployment and pilot](DEPLOYMENT.md)
+- [Project configuration](.agents/skills/a11y-audit/assets/project-config.json)

@@ -1,0 +1,41 @@
+{
+  "project": {
+    "name": null,
+    "client": null,
+    "wiki_column": null,
+    "accepts_bp": null,
+    "uses_jira": null
+  },
+  "wiki": {
+    "spreadsheet_id": null
+  },
+  "audit": {
+    "version": null,
+    "level": null,
+    "platform": null,
+    "scope": []
+  },
+  "environment": {
+    "browser": null,
+    "os": null,
+    "screen_reader": null
+  },
+  "sheets": {
+    "spreadsheet_id": null,
+    "listing_tab": null,
+    "report_tab": null
+  },
+  "jira": {
+    "project_key": null,
+    "epic": null,
+    "issue_type": null,
+    "required_fields": []
+  },
+  "permissions": {
+    "upload_jira": false,
+    "comment_jira": false,
+    "edit_jira": false,
+    "transition_jira": false,
+    "edit_sheet": false
+  }
+}
