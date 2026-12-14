@@ -1,8 +1,0 @@
-projects/*
-!projects/README.md
-private/
-.env
-.env.*
-*.local.json
-__pycache__/
-*.pyc
