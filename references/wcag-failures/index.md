@@ -1,0 +1,48 @@
+# Índice de respaldo histórico v9
+
+No sustituye la Wiki viva. Ver [política](../core/wiki-approaches.md). Los IDs y filas son históricos.
+
+- [1.1.1](03-1-1-1.md): FWCAG1, FWCAG2, FWCAG3, FWCAG4, FWCAG5, FWCAG6, FWCAG7, FWCAG8, FWCAG9, FWCAG10
+- [1.2.2](04-1-2-2.md): FWCAG11, FWCAG12, FWCAG13
+- [1.2.5](05-1-2-5.md): FWCAG14
+- [1.3.1](06-1-3-1.md): FWCAG15, FWCAG16, FWCAG17, FWCAG18, FWCAG19, FWCAG20, FWCAG21, FWCAG22, FWCAG23, FWCAG24, FWCAG25
+- [1.3.2](07-1-3-2.md): FWCAG26, FWCAG27, FWCAG28
+- [1.3.3](08-1-3-3.md): FWCAG29, FWCAG30
+- [1.3.4](09-1-3-4.md): FWCAG31, FWCAG32
+- [1.3.5](10-1-3-5.md): FWCAG33
+- [1.4.1](11-1-4-1.md): FWCAG34, FWCAG35
+- [1.4.2](12-1-4-2.md): FWCAG36, FWCAG37
+- [1.4.3](13-1-4-3.md): FWCAG38, FWCAG39
+- [1.4.4](14-1-4-4.md): FWCAG40, FWCAG41, FWCAG42
+- [1.4.5](15-1-4-5.md): FWCAG43
+- [1.4.8](16-1-4-8.md): FWCAG44
+- [1.4.10](17-1-4-10.md): FWCAG45
+- [1.4.11](18-1-4-11.md): FWCAG46
+- [1.4.12](19-1-4-12.md): FWCAG47
+- [1.4.13](20-1-4-13.md): FWCAG48, FWCAG49, FWCAG50
+- [2.1.1](21-2-1-1.md): FWCAG51, FWCAG52
+- [2.1.2](22-2-1-2.md): FWCAG53
+- [2.1.4](23-2-1-4.md): FWCAG54
+- [2.2.1](24-2-2-1.md): FWCAG55, FWCAG56, FWCAG57
+- [2.2.2](25-2-2-2.md): FWCAG58, FWCAG59, FWCAG60, FWCAG61
+- [2.2.5](26-2-2-5.md): FWCAG62
+- [2.4.2](27-2-4-2.md): FWCAG63
+- [2.4.3](28-2-4-3.md): FWCAG64, FWCAG65
+- [2.4.4](29-2-4-4.md): FWCAG66, FWCAG67
+- [2.4.9](30-2-4-9.md): FWCAG68
+- [2.4.11](31-2-4-11.md): FWCAG69
+- [2.4.12](32-2-4-12.md): FWCAG70, FWCAG71
+- [2.5.1](33-2-5-1.md): FWCAG72
+- [2.5.2](34-2-5-2.md): FWCAG73
+- [2.5.3](35-2-5-3.md): FWCAG74
+- [2.5.4](36-2-5-4.md): FWCAG75
+- [2.5.6](37-2-5-6.md): FWCAG76
+- [2.5.7](38-2-5-7.md): FWCAG77
+- [3.2.2](39-3-2-2.md): FWCAG78, FWCAG79
+- [3.2.3](40-3-2-3.md): FWCAG80
+- [3.2.4](41-3-2-4.md): FWCAG81
+- [3.2.5](42-3-2-5.md): FWCAG82, FWCAG83, FWCAG84, FWCAG85, FWCAG86
+- [3.3.2](43-3-3-2.md): FWCAG87
+- [3.3.8](44-3-3-8.md): FWCAG88
+- [4.1.2](45-4-1-2.md): FWCAG89, FWCAG90, FWCAG91, FWCAG92, FWCAG93
+- [4.1.3](46-4-1-3.md): FWCAG94

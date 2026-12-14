@@ -1,0 +1,20 @@
+{
+  "issue_id": null,
+  "title": null,
+  "url": null,
+  "platform": null,
+  "cp": null,
+  "severity": null,
+  "type": null,
+  "steps": null,
+  "actual": null,
+  "expected": null,
+  "impact": null,
+  "solution": null,
+  "helper": null,
+  "html": null,
+  "css": null,
+  "evidence": null,
+  "other_occurrences": null,
+  "environment": null
+}

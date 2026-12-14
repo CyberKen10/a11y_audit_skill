@@ -1,0 +1,2 @@
+# Entrega y cierre
+Conciliar scope y matriz de cobertura, IDs, OO, tickets, estados y registros de review. Verificar post-triage PASS vigente para cada issue entregable o declarar excepciones/pendientes expresamente autorizados. Reportar hallazgos por severidad/CP, total de OO separado, excluidos, BP, limitaciones de prueba y cobertura no realizada. Distinguir informe de hallazgos de declaración formal de conformidad; no afirmar conformidad total sin evidencia y alcance apropiados. Preparar entrega para aprobación; no enviar a terceros sin permiso.

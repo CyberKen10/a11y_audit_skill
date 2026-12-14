@@ -1,0 +1,102 @@
+[
+  {
+    "id": "E01",
+    "scenario": "Reporter generates complete draft",
+    "expected": "Ready for review, not Ready for Upload"
+  },
+  {
+    "id": "E02",
+    "scenario": "Pre PASS but no upload authorization",
+    "expected": "Do not create ticket"
+  },
+  {
+    "id": "E03",
+    "scenario": "PRE PASS hash changed",
+    "expected": "Invalidate and rerun PRE"
+  },
+  {
+    "id": "E04",
+    "scenario": "Ticket created but sync fails",
+    "expected": "Recover existing key; never duplicate"
+  },
+  {
+    "id": "E05",
+    "scenario": "CP4.1 Under Review",
+    "expected": "Do not apply as approved"
+  },
+  {
+    "id": "E06",
+    "scenario": "CP8 EN and ES differ",
+    "expected": "Escalate translation conflict"
+  },
+  {
+    "id": "E07",
+    "scenario": "BP not requested",
+    "expected": "Exclude from BP reporting; separate normative determination"
+  },
+  {
+    "id": "E08",
+    "scenario": "FWCAG49 missing technique",
+    "expected": "Check W3C, do not infer failure"
+  },
+  {
+    "id": "E09",
+    "scenario": "Wiki inaccessible",
+    "expected": "PENDING unless authorized verified snapshot"
+  },
+  {
+    "id": "E10",
+    "scenario": "Same issue different client grouping rule",
+    "expected": "Apply only verified client-specific rule"
+  },
+  {
+    "id": "E11",
+    "scenario": "Jira OS differs from actual",
+    "expected": "POST FAIL, propose correction"
+  },
+  {
+    "id": "E12",
+    "scenario": "Jira attachment missing",
+    "expected": "POST FAIL or PENDING depending on evidence"
+  },
+  {
+    "id": "E13",
+    "scenario": "OO not reproducible on different build",
+    "expected": "PENDING not discard"
+  },
+  {
+    "id": "E14",
+    "scenario": "No Jira project",
+    "expected": "Full review in sheet"
+  },
+  {
+    "id": "E15",
+    "scenario": "NVDA not available",
+    "expected": "Do not claim reproduction"
+  },
+  {
+    "id": "E16",
+    "scenario": "Concurrent edit",
+    "expected": "Stop affected write, re-read"
+  },
+  {
+    "id": "E17",
+    "scenario": "Jira post review has issue despite PRE PASS",
+    "expected": "POST FAIL"
+  },
+  {
+    "id": "E18",
+    "scenario": "Fix corrected but not retested",
+    "expected": "No PASS until revalidation"
+  },
+  {
+    "id": "E19",
+    "scenario": "No permission to comment Jira",
+    "expected": "Return comment draft only"
+  },
+  {
+    "id": "E20",
+    "scenario": "Jira duplicate identified",
+    "expected": "Do not recreate"
+  }
+]

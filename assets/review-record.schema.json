@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "issue_id",
+    "phase",
+    "result",
+    "reviewed_at",
+    "reviewer",
+    "content_hash",
+    "wiki_status",
+    "checks",
+    "findings",
+    "wiki_citations"
+  ],
+  "properties": {
+    "issue_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "enum": [
+        "PRE",
+        "POST"
+      ]
+    },
+    "result": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "PENDING"
+      ]
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "ticket_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "jira_key": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "uses_jira": {
+      "type": "boolean"
+    },
+    "wiki_status": {
+      "enum": [
+        "LIVE",
+        "AUTHORIZED_SNAPSHOT",
+        "UNAVAILABLE"
+      ]
+    },
+    "wiki_citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "status",
+          "reference",
+          "checked_at"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "checked_at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "result",
+          "reason"
+        ],
+        "properties": {
+          "result": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "PENDING",
+              "NA"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "problem",
+          "action"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "problem": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
