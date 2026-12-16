@@ -90,3 +90,5 @@ Una orden ambigua como "dale" no autoriza subir a Jira. Encadena pre-triage y, s
   - Report con status `Ready for Upload` / `Ready for review` / `Update Required` / `On Hold` / `Discarded`.
   - Si el flujo pasa por Reporter, el detalle está *a confirmar*.
 - **IberoJet:** no usa Reporter ni Jira.
+
+Configurar el idioma de reporte confirmado y preservar las cadenas literales observadas en el locale de la web/app. Si el ratio de contraste contradice la evidencia, aplicar el procedimiento de evidencia-captura.md; no corregirlo automáticamente.

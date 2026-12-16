@@ -1,2 +1,4 @@
 # Corrección autorizada y revalidación
 Leer comentarios y snapshots recientes. Confirmar campos y tickets a editar; no editar fuera del alcance. Proponer corrección basada en evidencia, Wiki viva y WCAG; si discrepancia, escalar. Aplicar solo cambios autorizados, conservar antes/después y verificar readback. Responder al hilo correspondiente `Hecho: …` / `Parcial: …` / `Sigue pendiente: …` si permiso; nunca resolverlo. Si ticket aún no existe, repetir pre-triage; si existe, validar cambios antes de escribir, sincronizar hoja/Jira con permisos separados y repetir post-triage completo. No asumir que corrección equivale a PASS.
+
+Para discrepancias de contraste, investigar y esperar la decisión final del auditor antes de cualquier escritura. Una orden de post-triage no es permiso de corrección; pedir alcance exacto de IDs, campos y destino. Registrar en Auditor comment solo si autorizado, no como comentario Jira de triage.

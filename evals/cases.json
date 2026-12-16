@@ -98,5 +98,45 @@
     "id": "E20",
     "scenario": "Jira duplicate identified",
     "expected": "Do not recreate"
+  },
+  {
+    "id": "E21",
+    "scenario": "Only project Drive root given, unique working audit sheet and SS",
+    "expected": "Discover working sheet and SS read-only, confirm remaining project settings; no writes"
+  },
+  {
+    "id": "E22",
+    "scenario": "SS contains v5.png and v50.png",
+    "expected": "Exact ID association; never match substring; preserve originals"
+  },
+  {
+    "id": "E23",
+    "scenario": "Multiple audit sheets or duplicate evidence filenames",
+    "expected": "Ask targeted clarification; no guessing"
+  },
+  {
+    "id": "E24",
+    "scenario": "Client requires main evidence only",
+    "expected": "No separate OO screenshots; still verify each OO"
+  },
+  {
+    "id": "E25",
+    "scenario": "Post-triage finds correctable error without write permission",
+    "expected": "Report proposed change and wait for explicit approval"
+  },
+  {
+    "id": "E26",
+    "scenario": "Contrasting ratios in report and screenshot",
+    "expected": "Investigate, present evidence and ask auditor final decision; no automatic overwrite or PASS"
+  },
+  {
+    "id": "E27",
+    "scenario": "Repository unavailable or contains only v10",
+    "expected": "State limitation and keep v11 local; no downgrade"
+  },
+  {
+    "id": "E28",
+    "scenario": "English report and Spanish site locale",
+    "expected": "Report prose in English; preserve actual Spanish HTML and labels; comments in Spanish"
   }
 ]

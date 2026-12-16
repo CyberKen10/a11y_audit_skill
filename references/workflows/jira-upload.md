@@ -53,7 +53,7 @@ La forma de redactar cambia según el cliente. Con el cliente confirmado, carga 
 - Si el comportamiento es dinámico o el SS no se lee bien, usa un vídeo.
 - Marca solo lo reportado: p. ej. solo los asteriscos, o todos los mensajes de error si el issue es sobre todos.
 - El hex del SS tiene que coincidir con el del texto. Lo ideal es una sola captura con las mediciones sobre ella.
-- El nombre del archivo de evidencia es el título o la línea OO sin el prefijo inicial ni el punto final, conservando la extensión.
+- El nombre de la copia editada es el título o la línea OO sin prefijo inicial ni punto final. El original A11y Capture en SS se identifica por ID exacto del listado; ver evidencia-captura.md. Adjuntar OO solo según política confirmada.
 
 ## Reglas
 - No se sube sin una orden explícita. No se hacen transiciones de estado de Jira sin autorización específica.
@@ -70,7 +70,7 @@ La forma de redactar cambia según el cliente. Con el cliente confirmado, carga 
 | La fila está en `To verify`, `Hold` o es una fila incompleta | No se sube |
 | El elemento no está disponible en el sitio, o hace falta un estado especial (filtro, login) | Solo si el pre-triage valida el hallazgo con evidencia suficiente y la excepción de HTML está autorizada y registrada; informar el pendiente |
 | La solución de la hoja es más completa que la de Jira | Se actualiza Jira con la de la hoja |
-| La evidencia está en Jira pero la columna Evidence de la hoja está vacía | Hay que completar también la hoja |
+| La evidencia está en Jira pero la columna Evidence de la hoja está vacía | Proponer completar la hoja y hacerlo solo con autorización |
 | Discrepancia de CP entre la hoja y Jira | Investigar cuál es correcto; no corregir sin autorización y repetir revisión |
 
 ## Formato de entrega

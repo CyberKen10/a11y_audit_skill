@@ -31,3 +31,9 @@ Añade `client-guidelines/` con las pautas de redacción de Crownpeak y la prior
 - Gate por digest, permisos, configuración, scripts offline y evals.
 - Se preservan guías y checklist experto de v9; política v10 prevalece ante conflictos.
 - Se amplían setup, testing, feedback, entrega y BFV.
+
+## v11 — 16 dic 2026
+- Unificación de la base v10 y reglas operativas del loader, manual AI Navigation Score v3.0 incluido.
+- Descubrimiento desde carpeta raíz Drive del proyecto: identificación inequívoca de Sheet, subcarpeta SS y fotos por ID exacto; se conservan originales y permisos separados.
+- Confirmación del idioma y política OO; post-triage de lectura y corrección autorizada; discrepancias de contraste investigadas y decididas por el auditor.
+- Comprobación de actualizaciones portable, sin dependencia de rutas Cursor y sin sobrescribir v11 con una revisión antigua del repo.

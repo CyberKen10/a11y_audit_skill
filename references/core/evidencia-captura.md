@@ -12,8 +12,8 @@ Este archivo ordena las convenciones de evidencia que ya tiene la biblioteca (`r
 ## 2. Convenciones comunes (cuando el agente sí captura)
 - Ventana real de Chrome **en incógnito**, con el navegador y la **URL visibles**. Nada de capturas recortadas que oculten la barra, ni de imágenes montadas o generadas.
 - **Rectángulo rojo** sobre el componente afectado, **rectángulo rojo** sobre el resultado y **flecha roja** del componente al resultado.
-- Se marca solo lo reportado (p. ej. solo los asteriscos, o todos los mensajes de error si el issue es sobre todos). Si el issue tiene OO, cada OO necesita su propia evidencia (ver triage, sección 3).
-- El **hex y el ratio** de la captura tienen que coincidir con los del texto del issue. Lo ideal es una sola captura con las mediciones sobre ella.
+- Se marca solo lo reportado (p. ej. solo los asteriscos, o todos los mensajes de error si el issue es sobre todos). La evidencia separada de OO se exige solo según la política confirmada al inicio (solo main, todas o subconjunto definido). Siempre comprobar técnicamente las OO pertinentes aunque no requieran capturas propias.
+- El **hex y el ratio** de la captura tienen que coincidir con los del texto del issue. Si discrepan, investigar y escalar siguiendo la sección 8; no corregir por cuenta propia. Lo ideal es una sola captura con las mediciones sobre ella.
 - **Nombre del archivo** = título del issue o línea OO, sin el prefijo inicial ni el punto final, conservando la extensión.
 - **Nunca se fabrica evidencia**: no se editan valores en la captura, no se redibuja un resultado, no se compone un anuncio de lector de pantalla. Lo que no se pudo medir o mostrar no se pinta.
 
@@ -57,3 +57,14 @@ document.addEventListener('focusin', () => {
 - Se pega una sola vez por carga de página (si la página recarga, hay que pegarlo de nuevo).
 - Para la captura, dejar visible en la consola la última línea "Focused element:" que corresponde al control enfocado en la página, con su HTML visible.
 - Si el foco está dentro de un iframe, el snippet hay que ejecutarlo en el contexto de ese iframe (selector de contexto de la consola).
+
+## 7. Evidencia A11y Capture: SS → ID → hoja/Jira
+- Resolver la carpeta de proyecto, hoja de trabajo y SS con el flujo de project-setup.md. Listar las imágenes de SS sin modificar los originales. Si el agente no tiene lectura de archivos o capacidad real de edición, explicarlo.
+- El nombre del archivo de origen (sin extensión) es el ID exacto del issue en Listing/Identified Issues, p. ej. v5.png → v5; v34A.png → v34A. Comparar de forma exacta, no por subcadenas, parecido, número de fila, fecha u orden; no confundir v5 y v50. Si el ID no es único, existen varias fotos candidatas, hay un ID ausente o las OO requieren evidencia con nombres no definidos, pedir aclaración al auditor. Cuando se requieran fotos de OO, confirmar su convención de identificación antes de procesarlas.
+- Validar la imagen y su contenido frente a la fila y al proyecto, condiciones, versión, idioma real y política OO. Si es inequívoca, editar una copia aplicando las reglas existentes (recortar, marcas, privacidad, nombre final por título, línea OO cuando corresponda, sin alterar valores). No tocar el PNG original. El ID del archivo original sigue siendo la clave de asociación y debe registrarse en la trazabilidad.
+- Con autorización específica, colocar copia editada en la evidencia de la fila/Report y/o en sección Evidence del ticket existente, verificar el archivo y la correspondencia real. No crear un ticket por recibir una foto; se mantiene el gate de pre-triage y autorización de subida. En sneak peek, solo hoja. No eliminar adjuntos ni sobrescribir notas sin autorización. Registrar ID, archivo origen, copia editada, ubicación, clave Jira si aplica, verificación y pendientes.
+- Compartir la carpeta raíz no autoriza escribir; pedir permiso de edición/subida por destino y alcance si no existe.
+## 8. Discrepancias de contraste (decisión del auditor)
+1. Conservar valores originales de la hoja/ticket y captura. Investigar el estado real: foreground/background, transparencia/composición, CSS aplicado, tamaño/peso, estado/zoom y contexto; recalcular con scripts/contrast.py cuando existan datos fiables y comparar con WebAIM o medición observada. No inventar valores.
+2. Informar ID, ratio de cada fuente, hex, condición, causas confirmadas o hipótesis, medición reproducible y recomendación. Preguntar al auditor qué ratio y evidencia deben mantenerse o si hay que retestar. La decisión final del ratio reportado es del auditor; si sigue sin evidencia fiable no declarar PASS ni conformidad.
+3. No cambiar ni la hoja, ni Jira, ni las imágenes hasta que el auditor decida y autorice explícitamente la edición de destino/campos. No manipular las mediciones de una imagen. Aplicar cambios autorizados, documentar la decisión, verificar readback y repetir review correspondiente. Mientras no se resuelva: PENDING, sin subida cuando la discrepancia sea crítica.

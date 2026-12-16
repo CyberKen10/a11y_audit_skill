@@ -211,7 +211,7 @@ La evidencia tiene que demostrar **exactamente** lo que dice el issue.
 **Cómo:** abre cada captura o vídeo y compáralo con el título, los pasos, el Actual y el HTML/CSS.
 
 **Checklist**
-- [ ] Hay evidencia del issue y de **cada OO**.
+- [ ] Hay evidencia del issue y de las OO exigidas por la política confirmada (solo main / todas / subconjunto); se verifican las OO igualmente.
 - [ ] Muestra el **elemento reportado y el resultado** de lo que se afirma; no es de otro issue (a veces se copia la de otro).
 - [ ] **Hex y ratio** de la imagen = los del texto del issue (mismo hex en la captura y en el Actual). Lo ideal es una sola captura con las mediciones sobre ella.
 - [ ] El **texto del NVDA Speech Viewer** de la captura = el anuncio que describe el issue.

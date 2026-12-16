@@ -1,7 +1,7 @@
 # Core: comunicación
 
 ## Con la persona auditora
-- **Idioma:** español en el chat y en las explicaciones. Los campos del issue van en inglés, salvo que el proyecto indique otro idioma (ver notas por proyecto).
+- **Idioma:** español en el chat y en las explicaciones. Los campos del issue van en el idioma de reporte confirmado al iniciar el proyecto (ver notas por proyecto).
 - **Informe al terminar:** qué se hizo (filas, status, comentarios de celda o tickets, según el flujo), qué quedó pendiente y por qué, y qué se encontró editado por otra persona.
 - **Ante una duda que cambia el resultado,** pregunta antes de actuar. Si no hay forma de preguntar, no lo hagas y déjalo como pendiente.
 - **Si un dato no se puede obtener,** dilo claramente: "no pude obtener el HTML porque…". Nunca lo rellenes con una suposición.

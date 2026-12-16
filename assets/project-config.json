@@ -4,7 +4,11 @@
     "client": null,
     "wiki_column": null,
     "accepts_bp": null,
-    "uses_jira": null
+    "uses_jira": null,
+    "drive_folder_id": null,
+    "drive_folder_url": null,
+    "report_language": null,
+    "site_language": null
   },
   "audit": {
     "standard": "WCAG",
@@ -42,6 +46,17 @@
     "upload_jira": false,
     "edit_jira_content": false,
     "comment_jira": false,
-    "transition_jira": false
+    "transition_jira": false,
+    "edit_evidence_sheet": false,
+    "edit_evidence_jira": false
+  },
+  "evidence": {
+    "folder_name": "SS",
+    "folder_id": null,
+    "folder_url": null,
+    "oo_policy": null,
+    "oo_scope": [],
+    "source_filename_convention": "exact listing issue ID + image extension",
+    "oo_filename_convention": null
   }
 }

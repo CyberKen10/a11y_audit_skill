@@ -1,0 +1,471 @@
+A11YSOLUTIONS
+AI Navigation Score
+Manual operativo de cálculo
+Documento oficial de trabajo. Es el procedimiento que hay que seguir para calcular el score de cualquier auditoría. Sustituye a cualquier versión anterior con pesos por criterio WCAG, tiers, topes o bandas de interpretación.
+Consolida: Metodología de Cálculo [MC], Accesibilidad y Navegación por Agentes de IA - Score Actualizado [SA], Conclusiones de la ronda de validación empírica [VE] y Propuestas de cambio a partir de las pruebas [PC]. Incorpora las decisiones de la revisión del equipo [RE], el procedimiento de rondas de retest propuesto por el equipo [RT] y las decisiones de dirección sobre los puntos que quedaban abiertos [AD]. Cada regla lleva su referencia. Versión 3.0, 1 de octubre de 2026.
+
+1. Lo que hay que tener claro antes de empezar
+1.1 Qué mide el score
+Mide qué proporción de las modalidades de observación independientes permanece intacta frente a los issues encontrados en el alcance auditado. [SA 12.1] [MC 1]
+No mide conformidad WCAG, probabilidad de que un agente concreto complete una tarea, capacidad de razonamiento del modelo, severidad, riesgo legal ni prioridad automática de remediación. [MC 9] [SA 12.1]
+1.2 Las tres modalidades
+Son las tres formas independientes en que un agente puede leer una página. Cada una se evalúa por separado en cada issue. [MC 1.2]
+Modalidad
+La pregunta que hay que responder
+HTML / DOM
+¿La estructura del documento conserva la información necesaria para este paso?
+Accessibility Tree
+¿El rol, el nombre y el estado permiten identificar el control de forma inequívoca?
+Vision
+¿La pantalla renderizada permite identificar lo necesario: texto legible, iconos, posición?
+
+Qué incluye HTML/DOM
+La modalidad mantiene el nombre HTML/DOM por claridad hacia el cliente, con un alcance ampliado. Incluye la información que los agentes pueden utilizar además del HTML puro: [RE]
+Estado y valores de los controles.
+Atributos.
+Hidden values.
+Relaciones estructurales.
+Geometría y visibilidad expuestas por el navegador.
+Metadata y runtime del componente, accesibles de forma programática.
+Accessibility Tree y Vision no forman parte de HTML/DOM: se mantienen como modalidades independientes. [PC 4.2]
+Hybrid no forma parte de la clasificación [PC 3] [RE]
+Algunos agentes combinan varias fuentes durante una misma tarea. Esa combinación describe cómo funciona el agente, no una representación independiente de la interfaz. Por eso Hybrid no se clasifica, no entra en el score y no se registra en trackers ni plantillas, y no se sustituye por ninguna categoría equivalente. El estado Partially Affected, que solo se utilizaba para Hybrid, desaparece con él.
+
+1.3 La unidad de cálculo es el issue
+Cada issue reportado constituye una unidad de scoring, independientemente de cuántas occurrences contenga. Si un mismo patrón se documenta como un único issue con múltiples occurrences, entra una sola vez en el cálculo. [MC 1.1]
+Si dos findings comparten el mismo criterio WCAG pero producen impactos distintos en las modalidades, se puntúan como issues distintos porque su perfil AI es distinto. [MC 1.1]
+1.4 Los valores
+Estado
+Valor
+Cuándo se aplica
+Not Affected
+1
+La modalidad conserva la información necesaria para interpretar correctamente el issue.
+Affected
+0
+La modalidad pierde, distorsiona o vuelve ambigua información necesaria.
+Pending
+Sin valor
+La modalidad todavía no se ha inspeccionado. Estado interno de trabajo. Ver 7.3. [RE] [AD]
+Fuera de alcance
+Sin valor
+La modalidad no puede inspeccionarse dentro del alcance acordado, por una causa de la lista cerrada. Ver 7.3. [AD]
+
+Criterio de decisión: suficiencia, no dificultad [VE 4.1]
+Affected / Not Affected se determina por la suficiencia de la información disponible en la modalidad, no por el número de steps, retries o consultas que el agente realiza para encontrarla. Si el DOM contiene información suficiente y actual para resolver el target, aunque haya que inspeccionarla con más detalle, la representación sigue siendo Not Affected.
+
+2. El procedimiento, paso a paso
+Paso 1. Listar los issues de la auditoría. Cada issue reportado es una unidad. Las occurrences dentro de un issue no se separan. [MC 1.1]
+Paso 2. Clasificar las tres modalidades de cada issue. Para cada una, Affected o Not Affected aplicando el criterio de información suficiente. La clasificación se hace sobre la representación, antes y con independencia de cualquier corrida de agente. [PC 7.1] Si una modalidad todavía no se ha inspeccionado, se registra como Pending; si no puede inspeccionarse dentro del alcance acordado, como Fuera de alcance. Ver 7.3. [RE] [AD]
+Paso 3. Calcular el Issue Score. Issue Score = 100 × (número de Not Affected / 3). Solo hay cuatro resultados posibles: 100, 66.7, 33.3 o 0. [MC 2]
+Paso 4. Calcular el score global. Media aritmética de todos los Issue Scores. Cada issue pesa lo mismo. [SA 12.2] Para que sea el score final, ningún issue del alcance puede estar en Pending. Ver 7.3. [RE] [AD]
+Paso 5. Verificar por el segundo camino. Contar todas las clasificaciones Not Affected y dividir entre 3 × n. Debe dar el mismo número. Ver sección 4. [MC 3.2]
+Paso 6. Calcular los tres subscores. Uno por modalidad, sobre el total de issues. Ver sección 5. [SA 12.7]
+Paso 7. Registrar los Action Space impacts. Número y descripción de issues con barreras de interacción. Van fuera del número, pero se reportan siempre. [SA 12.10]
+Paso 8. Redondear solo al final. El cálculo usa los valores exactos 0 y 1. Los valores intermedios como 66.7 se muestran solo para leer. [SA 12.2]
+3. Ejemplo mínimo: dos issues
+Los dos issues de este ejemplo están tomados de [MC 2.3] y del conjunto de datos de [SA 12.6].
+3.1 Issue 1: botón sin nombre suficiente en el Accessibility Tree
+Un botón visible como "Book now" no tiene un accessible name suficiente. El texto permanece disponible en el DOM y es legible visualmente. [MC 2.3]
+Modalidad
+Resultado
+Valor
+Por qué
+HTML / DOM
+Not Affected
+1
+El texto y el target pueden identificarse en la representación.
+Accessibility Tree
+Affected
+0
+El control está presente, pero falta información suficiente para identificar su propósito.
+Vision
+Not Affected
+1
+El texto "Book now" es visible y legible.
+
+Issue Score = 100 × (1 + 0 + 1) / 3 = 66.7
+3.2 Issue 2: contraste insuficiente
+El texto está íntegro en la estructura y en el árbol. Lo único degradado es la representación visual.
+Modalidad
+Resultado
+Valor
+Por qué
+HTML / DOM
+Not Affected
+1
+La información textual está completa en la estructura.
+Accessibility Tree
+Not Affected
+1
+El nombre y el rol se exponen correctamente.
+Vision
+Affected
+0
+El texto no se distingue con fiabilidad en la pantalla renderizada.
+
+Issue Score = 100 × (1 + 1 + 0) / 3 = 66.7
+3.3 Score de esta auditoría
+AI Navigation Score = (66.7 + 66.7) / 2 = 66.7   →   67 / 100
+Aunque los dos issues tengan el mismo Issue Score, no son el mismo problema: uno degrada el árbol y el otro la visión. Eso lo muestran los subscores, no el número global.
+4. Los dos caminos de cálculo
+El score puede obtenerse de dos formas que dan exactamente el mismo resultado. La segunda sirve para verificar la primera. [MC 3.2]
+4.1 Camino 1: promediar los Issue Scores
+AI Navigation Score = (S₁ + S₂ + … + Sₙ) / n
+donde S es el score de cada issue y n el número total de issues incluidos en la auditoría. [MC 3]
+4.2 Camino 2: contar todas las clasificaciones Not Affected
+AI Navigation Score = 100 × Total Not Affected / (3 × n)
+Se ignoran los issues individuales y se cuenta la cuadrícula completa: cuántas casillas hay y cuántas están en Not Affected. [SA 12.2]
+4.3 Por qué coinciden
+Son la misma operación reorganizada. En el camino 1 se divide entre 3 en cada issue y se promedia después; en el camino 2 se suma todo y se divide una sola vez. Con el ejemplo de la sección 3: 2 issues × 3 modalidades = 6 casillas, cuatro en Not Affected.
+100 × 4 / 6 = 66.7   →   coincide con el camino 1
+Para qué sirve la verificación
+Con pocas decenas de issues, el camino 1 exige una división por issue y una media. El camino 2 son dos números: cuántas clasificaciones Not Affected hay y cuántas casillas en total. Si los dos caminos no coinciden, hay un error en el registro y hay que encontrarlo antes de emitir el resultado.
+
+Condición de uso [SA 12.2]
+El camino 2 solo es válido cuando todos los issues tienen las tres modalidades evaluadas. Si en algún issue falta una clasificación, el denominador 3n deja de ser correcto y los dos caminos dejan de coincidir. Por eso un issue con alguna modalidad en Pending o Fuera de alcance no entra en el cálculo, y n cuenta solo los issues con las tres modalidades clasificadas: ver 7.3. [RE] [AD]
+
+5. Subscores por modalidad
+Se calculan siempre, además del valor global. Permiten identificar dónde se concentra la degradación sin cambiar la fórmula principal. [SA 12.7] [MC 4]
+DOM Score    = 100 × (DOM Not Affected    / Total issues)
+Tree Score   = 100 × (Tree Not Affected   / Total issues)
+Vision Score = 100 × (Vision Not Affected / Total issues)
+"Total issues" son los issues que entran en el cálculo: no incluye los declarados fuera de alcance. [AD]
+En el ejemplo de la sección 3: DOM = 2/2 = 100, Tree = 1/2 = 50, Vision = 1/2 = 50.
+Los subscores son el contenido accionable del informe. El número global resume; los subscores dicen en qué representación está la exposición y, por tanto, qué tipo de corrección procede.
+6. Ejemplo completo: auditoría de ocho issues
+Ejemplo tomado de [SA 12.6] y [MC 3.1]; ambos documentos utilizan el mismo conjunto de datos.
+Issue
+DOM
+Tree
+Vision
+Issue Score
+1. Botón sin nombre suficiente
+Not Affected
+Affected
+Not Affected
+66.7
+2. Relación habitación-precio perdida
+Affected
+Affected
+Not Affected
+33.3
+3. Contraste insuficiente
+Not Affected
+Not Affected
+Affected
+66.7
+4. Controles ocultos expuestos
+Affected
+Affected
+Not Affected
+33.3
+5. Foco visual insuficiente
+Not Affected
+Not Affected
+Affected
+66.7
+6. Estado seleccionado no expuesto
+Affected
+Affected
+Not Affected
+33.3
+7. Texto visual ilegible
+Not Affected
+Not Affected
+Affected
+66.7
+8. Información insuficiente
+Affected
+Affected
+Affected
+0
+
+Camino 1: la suma de los ocho Issue Scores es 366.7.
+366.7 / 8 = 45.84
+Camino 2: 8 issues × 3 modalidades = 24 casillas. Once están Not Affected.
+100 × 11 / 24 = 45.83
+Resultado reportado: 46 / 100. Significa que, en promedio, los issues auditados conservan menos de la mitad de las modalidades de observación sin impacto. No significa que exista un 46 % de probabilidad de éxito de un agente. [MC 3.1]
+6.1 Subscores de este ejemplo
+Modalidad
+Not Affected
+Total issues
+Subscore
+HTML / DOM
+4
+8
+50.0
+Accessibility Tree
+3
+8
+37.5
+Vision
+4
+8
+50.0
+Comprobación
+11
+24 casillas
+45.83 global
+
+Los tres subscores deben ser coherentes con el total de casillas Not Affected. Aquí 4 + 3 + 4 = 11, que es el número usado en el camino 2. Si no cuadra, hay un error de registro.
+7. Reglas y casos especiales
+7.1 Occurrences
+Las occurrences no multiplican el score. Un issue de botones sin nombre puede contener 28 occurrences: si el perfil es DOM Not Affected / Tree Affected / Vision Not Affected, el Issue Score sigue siendo 66.7. No se calcula 28 × 66.7 ni se generan 28 penalizaciones. [MC 6.1]
+Si occurrences agrupadas dentro de un mismo issue presentan patrones AI materialmente diferentes, deben documentarse como subcasos AI separados o separarse siguiendo las reglas de reporting de la auditoría antes de calcular el score. [SA 12.9]
+7.2 Varios issues bajo el mismo criterio WCAG
+El criterio WCAG identifica la barrera, no asigna el valor. Dos issues bajo el mismo criterio pueden tener perfiles distintos y, por tanto, scores distintos. [MC 6.2]
+Issue
+WCAG
+DOM
+Tree
+Vision
+Issue Score
+A
+4.1.2
+Not Affected
+Affected
+Not Affected
+66.7
+B
+4.1.2
+Affected
+Affected
+Not Affected
+33.3
+C
+4.1.2
+Affected
+Affected
+Affected
+0
+
+7.3 Modalidad no verificada: Pending y fuera de alcance
+La regla es no inferir ni asignar un valor por defecto. Una modalidad que no se ha verificado no se clasifica como Affected ni como Not Affected, porque eso introduciría información que no tenemos. [RE]
+"No verificado" puede significar dos cosas distintas, y se tratan de forma distinta: [AD]
+Estado
+Qué significa
+¿Aparece en el informe?
+Efecto en el cálculo
+Pending
+La modalidad todavía no se ha inspeccionado. Es trabajo en curso.
+Nunca. Se resuelve antes de emitir el informe.
+No se emite score final mientras quede algún issue en Pending. [RE] [AD]
+Fuera de alcance
+La modalidad no puede inspeccionarse dentro del alcance acordado, por una causa de la lista cerrada.
+Sí: el issue, la causa y el recuento se declaran en el informe.
+El issue sale del cálculo de forma declarada, nunca en silencio. [AD]
+
+Lista cerrada de causas de fuera de alcance [AD]
+El paso requiere ejecutar un pago real o utilizar una cuenta que el cliente no ha facilitado para la auditoría.
+El estado necesario no puede reproducirse en el entorno de prueba acordado, por ejemplo un pago rechazado o la falta de disponibilidad.
+Cualquier otra causa necesita la aprobación del responsable metodológico y su incorporación a esta lista antes de usarse. Sin una lista cerrada, "fuera de alcance" acabaría siendo la vía para sacar del cálculo los issues difíciles, que es justo el sesgo que esta regla quiere evitar. [AD]
+Requisito para el score final. Es obligatorio que ningún issue del alcance esté en Pending para emitir el AI Navigation Score final. No es una recomendación. [RE] [AD]
+Por qué no se excluyen issues en silencio. Sacarlos del denominador sin decirlo podría acabar produciendo un score basado solo en los issues más fáciles de verificar, lo que sesgaría el resultado. Por eso los issues fuera de alcance se declaran siempre, con su causa. [RE] [AD]
+Subscores. Se calculan siempre sobre exactamente los mismos issues que el score. Un issue que sale del cálculo sale de los tres subscores a la vez, de modo que los subscores siguen sumando el mismo total de Not Affected que el camino 2 y la verificación de la sección 4 sigue siendo válida. [AD]
+Score provisional: solo para uso interno [RE] [AD]
+Mientras haya issues en Pending puede calcularse un score provisional, solo con los issues completos e indicando cuántos están completos y cuántos pendientes. Es una herramienta interna de seguimiento: no se incluye en ningún informe, correo ni documento para cliente, y nunca se presenta como el AI Navigation Score final.
+
+7.4 Action Space
+El Action Space se analiza de forma narrativa y por mecanismo de interacción. No se asigna penalización numérica dentro del score. [MC 7]
+Un issue puede obtener Issue Score = 100 y aun así presentar una barrera de Action Space. Ejemplo: DOM, Tree y Vision identifican correctamente un control, pero press(Enter) no lo activa mientras click(element) sí funciona. Ese issue no reduce el score, pero debe aparecer entre los Action Space impacts. [SA 12.10]
+Obligatorio reportarlo junto al score [SA 12.10]
+Hasta que exista una escala formal validada para Action Space, el resultado numérico debe presentarse acompañado del número y la descripción de issues con impacto de interacción. Sin esa línea, un score alto puede ocultar barreras de interacción reales.
+
+7.5 Bloqueo
+El bloqueo es una consecuencia posible y de máxima severidad, pero no el supuesto por defecto. Solo se menciona cuando la información necesaria deja de estar disponible a través de todas las representaciones relevantes o cuando Action Space no ofrece una vía operable. [PC 6.2]
+Criterio causal [PC 6.2]
+Un bloqueo solo debe atribuirse a accesibilidad cuando se hayan descartado explicaciones más fuertes como datos faltantes, autenticación, timing, networking, una instrucción incompatible o un error de targeting del propio agente.
+
+7.6 Rondas de retest y comparación before/after
+Cuando el AI Navigation Score se utilice para medir el efecto de una remediación, la comparación debe mantener fija la cohorte de issues del baseline. Los issues corregidos no desaparecen del cálculo del retest: permanecen como las mismas unidades de scoring y se vuelven a evaluar en HTML/DOM, Accessibility Tree y Vision. [RT]
+Regla principal: en el retest no se asigna automáticamente Not Affected a todo el issue. Cada modalidad se vuelve a clasificar de forma independiente. Una modalidad que estaba Affected pasa a Not Affected únicamente cuando la evidencia del retest confirma que la información necesaria para ese issue ha sido restaurada en esa representación. Las modalidades que ya estaban Not Affected permanecen Not Affected salvo que el retest detecte una regresión. [RT]
+Retest 1. Mantener el baseline. Si la auditoría inicial contiene n issues, el before/after conserva esos mismos n issues y, por tanto, las mismas 3 × n evaluaciones de Observation Space. [RT]
+Retest 2. Revalidar la remediación del issue. Confirmar qué parte concreta del finding fue corregida y qué modalidades dependían de esa información. [RT]
+Retest 3. Reclasificar cada modalidad. Affected → Not Affected solo cuando la remediación restablece información suficiente en esa modalidad. Si la corrección no resuelve la afectación de una modalidad, esa modalidad permanece Affected. [RT]
+Retest 4. Recalcular el Issue Score con las tres clasificaciones actualizadas. El issue sigue ocupando una unidad dentro del baseline aunque haya quedado completamente remediado. [RT]
+Retest 5. Recalcular el score global usando la misma cohorte del baseline. El denominador no disminuye porque un issue haya sido corregido. [RT]
+Retest 6. Registrar por separado cualquier issue nuevo descubierto durante el retest. Los issues nuevos no se incorporan retrospectivamente al baseline de esa comparación; pueden abrir una nueva medición de referencia si se decide iniciar una nueva serie. [RT]
+Componentes sustituidos. Si un componente del baseline se sustituye por completo, por ejemplo en un rediseño, el issue original solo pasa a Not Affected en una modalidad cuando el retest verifica que la barrera ya no existe en esa representación. Todo lo que traiga el componente nuevo se registra como issue nuevo, conforme al Retest 6. [AD]
+Ejemplo de actualización de un issue en retest
+Momento
+HTML/DOM
+Accessibility Tree
+Vision
+Issue Score
+ANTES (baseline)
+Affected
+Affected
+Not Affected
+33.3
+DESPUÉS 1 (retest parcial)
+Affected
+Not Affected
+Not Affected
+66.7
+DESPUÉS 2 (retest completo)
+Not Affected
+Not Affected
+Not Affected
+100
+
+En este ejemplo, el issue no se elimina al corregirse. Su perfil cambia a medida que la remediación restaura la información necesaria y el Issue Score sube de 33.3 a 66.7 y finalmente a 100. [RT]
+Ejemplo global before/after
+Momento
+Issues baseline
+Evaluaciones
+Not Affected
+AI Navigation Score
+ANTES (baseline)
+8
+24
+15
+62.5
+DESPUÉS (retest)
+8
+24
+19
+79.2
+
+El aumento refleja que cuatro clasificaciones que estaban Affected pasaron a Not Affected dentro de la misma cuadrícula de 24 evaluaciones. Si los issues corregidos se eliminaran del denominador, el before y el after dejarían de representar la misma población y la comparación podría producir cambios engañosos. [RT]
+Ejemplo detallado: varios issues antes y después
+Cohorte fija de cuatro issues: una remediación parcial, una remediación completa, un issue sin cambio y una mejora exclusiva de Action Space. [RT]
+ANTES (baseline)
+HTML/DOM
+Accessibility Tree
+Vision
+Issue Score
+Issue A - relación/estado incompleto
+Affected
+Affected
+Not Affected
+33.3
+Issue B - nombre accesible insuficiente
+Not Affected
+Affected
+Not Affected
+66.7
+Issue C - contraste todavía pendiente
+Not Affected
+Not Affected
+Affected
+66.7
+Issue D - barrera solo de Action Space
+Not Affected
+Not Affected
+Not Affected
+100
+
+ANTES: 8 clasificaciones Not Affected de 12 evaluaciones = 100 × 8/12 = 66.7.
+Durante la remediación: en el Issue A se corrige Accessibility Tree; en el Issue B se corrige el nombre accesible; el Issue C sigue pendiente; y en el Issue D se corrige la vía de interacción de Action Space.
+DESPUÉS (retest)
+HTML/DOM
+Accessibility Tree
+Vision
+Issue Score
+Issue A - corrección parcial
+Affected
+Not Affected
+Not Affected
+66.7
+Issue B - corrección completa
+Not Affected
+Not Affected
+Not Affected
+100
+Issue C - sin cambio
+Not Affected
+Not Affected
+Affected
+66.7
+Issue D - Action Space corregido
+Not Affected
+Not Affected
+Not Affected
+100
+
+DESPUÉS: 10 clasificaciones Not Affected de las mismas 12 evaluaciones = 100 × 10/12 = 83.3. El AI Navigation Score sube de 66.7 a 83.3 porque dos clasificaciones del baseline pasaron de Affected a Not Affected. [RT]
+Action Space en retest. El Issue D mejora operacionalmente, pero su Issue Score permanece en 100 porque DOM, Accessibility Tree y Vision ya estaban Not Affected antes. Una remediación que corrige únicamente una barrera de Action Space puede no modificar el score numérico; en ese caso se actualiza la descripción del Action Space impact y se registra la mejora de interacción por separado, conforme a 7.4. [RT]
+Occurrences en retest. Si un issue agrupa varias occurrences, una modalidad solo puede pasar a Not Affected para ese issue cuando la condición que la afectaba ha quedado resuelta en todo el alcance representado por el issue. Si permanecen occurrences con un perfil AI materialmente distinto, deben mantenerse como afectación, documentarse como subcaso o separarse según las reglas normales de reporting antes de recalcular el score. [RT]
+8. Qué se reporta
+El score debe presentarse siempre acompañado del volumen de findings y de los subscores, de forma que el número global no pierda contexto. [MC 10]
+Métrica
+Qué comunica
+Ejemplo
+AI Navigation Score
+Media global del impacto observado en DOM, Accessibility Tree y Vision.
+46 / 100
+Total issues
+Número de unidades de scoring que entran en el cálculo, sin los issues fuera de alcance.
+8
+DOM subscore
+Proporción de issues en los que DOM permanece Not Affected.
+50
+Accessibility Tree subscore
+Proporción de issues en los que el árbol permanece Not Affected.
+37.5
+Vision subscore
+Proporción de issues en los que Vision permanece Not Affected.
+50
+Action Space impacts
+Número y descripción de issues con barreras de interacción, por mecanismo.
+Cantidad y descripción
+Issues fuera de alcance
+Número de issues que salen del cálculo y la causa de cada uno, de la lista cerrada.
+Cantidad y causa
+En retest: hallazgos del baseline resueltos
+Issues de la cohorte con las tres modalidades en Not Affected tras el retest.
+2 de 4
+En retest: barreras de interacción
+Recuento de Action Space impacts de la cohorte, antes y después.
+3 → 1
+En retest: issues nuevos
+Issues descubiertos en el retest, reportados aparte del baseline.
+Cantidad
+
+Sin bandas de interpretación [SA 12.11]
+No se introducen bandas como "AI-Ready", "Moderate" o "AI-Blocked" mientras no exista evidencia suficiente para justificar umbrales específicos. El resultado se reporta como valor 0-100 acompañado del desglose anterior. Tampoco se comunica como probabilidad de éxito de un agente.
+
+El score provisional no se reporta. Es interno; ningún informe para cliente incluye un score mientras quede algún issue en Pending. Ver 7.3. [AD]
+El total de issues debe mostrarse siempre junto al score: el score mide el impacto medio por issue, no el número absoluto de defectos, y dos auditorías pueden tener el mismo score con distinto número de issues. [SA 12.12]
+9. Errores que invalidan un cálculo
+Marcar una modalidad como Affected porque el agente tardó más. La clasificación depende de la suficiencia de la información, no de steps, retries o inspección adicional. [VE 4.1]
+Contar las occurrences como issues separados. La unidad es el issue reportado. [MC 6.1]
+Usar Hybrid o Partially Affected en cualquier clasificación. Hybrid queda retirado de la clasificación, del score y de los trackers, y Partially Affected con él. [PC 3] [RE]
+Asignar Affected o Not Affected a una modalidad que no se ha verificado. Se registra como Pending o, si aplica una causa de la lista cerrada, como Fuera de alcance. [RE] [AD]
+Usar una causa de fuera de alcance que no está en la lista cerrada. Cualquier causa nueva necesita aprobación previa. [AD]
+Excluir en silencio del cálculo los issues pendientes de verificación. Sesga el resultado hacia los issues más fáciles de verificar. [RE]
+Presentar un score provisional como AI Navigation Score final, o enviarlo a un cliente. El provisional es solo interno; el final exige que ningún issue esté en Pending. [RE] [AD]
+En un retest, eliminar del denominador un issue corregido. La cohorte del baseline se mantiene fija. [RT]
+En un retest, poner todo un issue en Not Affected sin reclasificar cada modalidad. Cada modalidad cambia solo con evidencia del retest. [RT]
+Incorporar los issues nuevos de un retest al baseline de esa comparación. Se reportan aparte; pueden abrir una serie nueva. [RT]
+Dividir o combinar issues para alterar el resultado. La agrupación debe seguir las reglas normales de la auditoría. [SA 12.9]
+Meter una barrera de interacción dentro del número. Action Space queda fuera del score y se reporta aparte. [MC 7]
+Asumir que dos issues del mismo criterio WCAG dan el mismo score. El criterio identifica la barrera; el score depende del perfil por modalidad. [MC 6.2]
+Redondear los valores intermedios antes de la media. Se usan los valores exactos 0 y 1; se redondea solo el resultado final. [SA 12.2]
+Deducir la clasificación después, a partir del comportamiento de un agente. La clasificación se hace sobre la representación, no retrospectivamente. [PC 7.1]
+Presentar el número como probabilidad de éxito o con una banda. Ninguna de las dos cosas está respaldada. [SA 12.11] [MC 9]
+10. Versionado, comparabilidad y registro de Action Space
+Versión. Este manual es la versión 3.0. Cada score se emite junto a la versión del manual y la fecha de cálculo. Cualquier cambio en la unidad de cálculo, las reglas de clasificación o la fórmula genera una versión nueva. [AD]
+Scores del modelo anterior. Los resultados calculados con pesos por criterio WCAG, tiers, topes o bandas no son comparables con este modelo. No se mezclan en una misma serie ni en un mismo informe. Para comparar, se rehace la clasificación por modalidad del alcance original con este manual. [AD]
+Registro de Action Space. Mientras no exista una taxonomía cerrada de mecanismos, cada impacto se registra, como mínimo, con el control afectado, el mecanismo de interacción que falla, el mecanismo que funciona si existe, y una descripción. Ejemplo: press(Enter) no activa el control y click(element) sí. [SA 12.10] [AD]
+11. Hoja de comprobación antes de emitir un score
+☐  El alcance está declarado por escrito: qué páginas, qué recorridos, qué dispositivos.
+☐  Ningún issue está en Pending. Si alguno lo está, no se emite score final y no se envía nada al cliente.
+☐  Los issues fuera de alcance están declarados en el informe con su causa, y la causa está en la lista cerrada.
+☐  Los subscores se calcularon sobre los mismos issues que el score.
+☐  Ninguna clasificación usa Hybrid ni Partially Affected.
+☐  Ninguna clasificación se dedujo del comportamiento de un agente.
+☐  Las occurrences están dentro de su issue, no contadas aparte.
+☐  Los dos caminos de cálculo dan el mismo resultado.
+☐  Los tres subscores suman el mismo total de Not Affected usado en el camino 2.
+☐  Solo se redondeó el resultado final.
+☐  El informe incluye score, total de issues y los tres subscores.
+☐  Los Action Space impacts están registrados con su mecanismo.
+☐  No aparece ninguna banda, etiqueta ni lectura como probabilidad de éxito.
+☐  La versión del manual y la fecha de cálculo están registradas junto al resultado.
+☐  Si es un retest, la cohorte del baseline se mantuvo fija y los issues corregidos no se eliminaron del denominador.
+☐  Cada modalidad del issue se reclasificó con evidencia del retest; no se puso todo el issue en Not Affected de forma automática.
+☐  Los issues nuevos detectados durante el retest se reportaron aparte y no alteraron retrospectivamente el baseline del before/after.
+
+A11ySolutions LLC. Documento interno de trabajo. No distribuir a clientes.

@@ -5,13 +5,13 @@ Producir hallazgos de accesibilidad (WCAG 2.x, nivel A/AA) exactos, reproducible
 
 ## Principios no negociables
 1. **No inventar nunca** HTML, CSS, colores, ratios, anuncios de lector de pantalla, rutas ni comportamientos. Si un dato no se puede obtener (sitio bloqueado, elemento que ya no existe), se dice explícitamente y se deja pendiente.
-2. **Los datos que da la persona auditora se preservan como evidencia declarada, no como verdad verificada.** Si da un ratio, un color o un texto exacto, se conserva tal cual en la fuente; si una medición propia da otra cosa, se bloquea la aprobación hasta resolverla. La discrepancia se puede comentar, pero no se sobrescribe.
+2. **Los datos que da la persona auditora se preservan como evidencia declarada, no como verdad verificada.** Si da un ratio, un color o un texto exacto, se conserva tal cual en la fuente; si una medición propia o la foto da otra cosa, investigar y pedir al auditor decisión final (ver evidencia-captura.md, sección 8). No sobrescribir sin decisión y autorización de edición; bloquear aprobación mientras sea una discrepancia crítica.
 3. **Solo se hace lo que se pidió:**
    - No se cambian statuses, colores de fila, evidencias ni filas que no forman parte del encargo.
    - No se sube nada a Jira sin una orden explícita.
    - No se transicionan estados en Jira.
    - La evidencia (capturas) solo se captura si se pide de forma explícita y es posible; lo que lleva lector de pantalla o vídeo no lo captura el agente (`references/core/evidencia-captura.md`).
-4. **Las revisiones son de solo lectura por defecto.** Solo el modo triage con permisos explícitos permite comentarios y estados de hoja; nunca editar el contenido.
+4. **Las revisiones son de solo lectura por defecto.** El triage permite comentarios/estados solo con permisos explícitos; cualquier corrección de contenido o adjunto se ejecuta en modo separado tras autorización explícita y nueva validación.
 5. **Se respetan los cambios concurrentes.** Si otra persona editó una celda mientras trabajabas, se informa y no se sobrescribe.
 
 ## Glosario
@@ -27,12 +27,12 @@ Producir hallazgos de accesibilidad (WCAG 2.x, nivel A/AA) exactos, reproducible
 | PLP / PDP | Product listing page / Product detail page |
 | SS | Screenshot (captura de evidencia) |
 
-## Estilo de redacción común (campos en inglés)
+## Estilo de redacción común (idioma del proyecto confirmado)
 Es el estilo **base**. La forma de redactar cambia según el cliente: confirma el cliente si no está configurado y, si existe su guía en `references/client-guidelines/<cliente>/`, aplica sus pautas por encima de este estilo común (prioridad y conflictos en `references/client-guidelines/README.md`). Si la guía del cliente y este estilo chocan y no está confirmado cuál manda, aplica este estilo común, anótalo y pregunta.
 
 - **Nombres de elementos entre comillas dobles rectas:** `"Learn more"`. Nada de comillas simples ni tipográficas, en todos los campos.
 - **Título** con el formato `Página/Sección - Componente - Problema`, con espacios alrededor de los guiones.
-- **En títulos y líneas OO, colores en palabras (en inglés), sin hex ni ratios.** Los hex y los ratios solo van en el cuerpo.
+- **En títulos y líneas OO, colores en palabras (en el idioma de reporte confirmado), sin hex ni ratios.** Los hex y los ratios solo van en el cuerpo.
 - **OO en la hoja:** prefijo `- ` y punto final. **OO en Jira:** numeradas y con punto final.
 - **Sin menciones de marcas de terceros** que no aportan al issue (p. ej. el proveedor de un widget, como "Powered by …"). Un logo es una excepción de 1.4.3; si se menciona, que sea solo como posible mejora.
 - **Sin el párrafo genérico final** del tipo "WCAG requires a minimum…" o la explicación del cálculo del ratio.
