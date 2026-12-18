@@ -37,3 +37,16 @@ Añade `client-guidelines/` con las pautas de redacción de Crownpeak y la prior
 - Descubrimiento desde carpeta raíz Drive del proyecto: identificación inequívoca de Sheet, subcarpeta SS y fotos por ID exacto; se conservan originales y permisos separados.
 - Confirmación del idioma y política OO; post-triage de lectura y corrección autorizada; discrepancias de contraste investigadas y decididas por el auditor.
 - Comprobación de actualizaciones portable, sin dependencia de rutas Cursor y sin sobrescribir v11 con una revisión antigua del repo.
+
+## v12 — 18 dic 2026
+Pedido del propietario: integrar en a11y-audit la skill de auditoría de una URL construida a partir del material de training (checkpoints web, plantilla del ejercicio integrador, análisis de feedback y taller).
+- `references/workflows/testing.md`: se conserva el texto v11 y se añade el procedimiento detallado para una URL: setup, escaneo, exploración dirigida, triage por checkpoint con Wiki viva y salida (matriz de cobertura + candidatos para listing). No escribe en hojas ni captura evidencia final.
+- Nuevo `references/checkpoints/`: índice y tres referencias destiladas de los documentos de checkpoints (Keyboard/Contrast/Zoom, Screen Readers, Other). Cada una con pasos de prueba, lista canónica de issues `(id, tipo, severidad)` y lo que no es issue. Solo web; mobile nativo fuera.
+- Nuevo `references/training/pautas-training.md`: reglas del análisis de feedback y del taller (separar KB/SR y macroissue Critical, macroimplementaciones, 2.4.3 sin romper el sentido no es issue, pestaña nueva/PDF es BP, no medir contraste en disabled, foco solo por background → 1.4.1, landmarks BP, no registrar known issues del SR, aria-labelledby antes que aria-label, no aria-errormessage, nunca "you"). Precedencia explícita por debajo de WCAG, Wiki Approved, core y guía del cliente.
+- Nuevo `references/training/issue-examples.md`: columnas del ejercicio, convenciones, 14 issues de ejemplo, textos de impacto de usuario por SC y snippets de solución web. Credenciales de cuentas de prueba excluidas y redactadas.
+- Nuevos `scripts/scan.js`, `scripts/inspect_element.js` y `scripts/package.json`: axe-core 4 + Playwright. Generan candidatos, árbol de accesibilidad, recorrido con Tab, 320px, 200% y text spacing, más HTML/CSS reales. Sus capturas son de trabajo, no evidencia (`core/evidencia-captura.md`), y el árbol de accesibilidad no es un anuncio de NVDA.
+- SKILL.md y README: filas nuevas en la tabla de procedimientos y sección de testing de URL. Evals E29–E31.
+- Sin cambios en las reglas v11 (standing rules, gates, Jira, evidencia, Wiki, AI Navigation Score).
+
+## v12.1 — 18 dic 2026
+- `references/workflows/testing.md`: nueva sección «Ejecución con subagentes por área». Tras un único escaneo, cinco subagentes en paralelo (Keyboard, Screen Readers, Contraste y color, Zoom, Other A11y) con sus CP y referencias, en solo lectura y sin Wiki ni escrituras. El agente principal consolida matrices, separa KB y SR o crea el macroissue, agrupa OO, consulta la Wiki y resuelve contradicciones. Si no hay subagentes, las mismas áreas en secuencia. Eval E32.

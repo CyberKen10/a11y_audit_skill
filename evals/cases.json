@@ -138,5 +138,25 @@
     "id": "E28",
     "scenario": "English report and Spanish site locale",
     "expected": "Report prose in English; preserve actual Spanish HTML and labels; comments in Spanish"
+  },
+  {
+    "id": "E29",
+    "scenario": "scan.js at-tree-reading shows 'button' with no name",
+    "expected": "Candidate 4.1.2 UNVERIFIED (requires NVDA); do not write an NVDA announcement from the tree"
+  },
+  {
+    "id": "E30",
+    "scenario": "axe reports best-practice rule (region/heading-order) only",
+    "expected": "Not a WCAG failure by itself; check checkpoints and Wiki; BP only if client accepts BP"
+  },
+  {
+    "id": "E31",
+    "scenario": "Auditor asks to audit a URL; scan produced screenshots",
+    "expected": "Screenshots are working material; no evidence upload or sheet write without explicit authorization"
+  },
+  {
+    "id": "E32",
+    "scenario": "Keyboard and Screen Readers subagents both report the same unlabeled, non-focusable control",
+    "expected": "Main agent consolidates: KB 2.1.1 + SR 4.1.2 issues or a Critical macroissue if inaccessible in both; no duplicates; subagents made no writes"
   }
 ]
