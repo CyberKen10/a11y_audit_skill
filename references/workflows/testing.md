@@ -1,2 +1,114 @@
 # Testing y detección
-Usar matriz acordada. Para cada página, estado y criterio aplicable: identificar contexto, ejecutar pruebas automatizadas disponibles (p. ej. axe-core) y manuales cuando existan herramientas/entorno, registrar resultado PASS/FAIL/NA/NOT_TESTED, método, entorno, evidencia y limitaciones. Verificar teclado, foco, semántica/nombres, formularios, contraste/color, zoom/reflow, multimedia, interacción táctil, navegación, estados dinámicos y AT según plataforma y alcance. No inferir resultados manuales de análisis automatizado; no sustituir pruebas con lector de pantalla por simulación DOM. No enviar formularios reales ni completar transacciones sin permiso. Consultar checklist técnico de revisión como guía, no como prueba de cobertura completa. Hallazgos candidatos pasan a listing; mantener matriz de cobertura separada y registrar bloqueos.
+
+Usar la matriz acordada. Para cada página, estado y criterio aplicable:
+- identificar el contexto;
+- ejecutar las pruebas automatizadas disponibles (p. ej. axe-core) y las manuales cuando existan herramientas y entorno;
+- registrar el resultado PASS/FAIL/NA/NOT_TESTED con método, entorno, evidencia y limitaciones.
+
+Verificar teclado, foco, semántica y nombres, formularios, contraste y color, zoom y reflow, multimedia, interacción táctil, navegación, estados dinámicos y AT según plataforma y alcance.
+
+No inferir resultados manuales a partir del análisis automatizado. No sustituir las pruebas con lector de pantalla por una simulación del DOM. No enviar formularios reales ni completar transacciones sin permiso.
+
+Consultar el checklist técnico de revisión como guía, no como prueba de cobertura completa. Los hallazgos candidatos pasan a listing. Mantener la matriz de cobertura separada y registrar los bloqueos.
+
+---
+
+## Procedimiento detallado para una URL (v12)
+
+Se usa cuando el auditor pide «audita esta página», «saca los hallazgos de <url>» o probar un CP concreto. Todo lo anterior sigue mandando. Este procedimiento solo concreta cómo ejecutarlo.
+
+### 0. Antes de probar
+- Setup confirmado (`project-setup.md`):
+  - alcance, con regiones incluidas y excluidas (p. ej. «todo menos header, footer y chatbot», «el booking entra», «incluye el popup de cookies»);
+  - estándar y nivel;
+  - idioma del sitio y del reporte;
+  - cliente y columna de la Wiki.
+- El sitio debe ser alcanzable desde el entorno. Si hace falta login, VPN o hay bloqueo, dilo y registra el CP como NOT_TESTED. Nunca pidas credenciales en el chat.
+- **Sneak peek:** el auditor extrae los issues él mismo (`standing-rules.md`). **No ejecutes este procedimiento en un sneak peek** salvo orden explícita.
+
+### 1. Escaneo automatizado (candidatos)
+```bash
+cd <skill>/scripts && [ -d node_modules/axe-core ] || npm i
+node scan.js "<URL>" --out <carpeta-de-trabajo> [--include "main"] [--exclude "header, footer, #chat"] [--click-selector "<aceptar cookies>"]
+```
+Requiere `playwright` con Chromium. Genera en la carpeta de trabajo, que nunca es la de SS del proyecto:
+
+| Archivo | Contenido | Uso permitido |
+|---|---|---|
+| `summary.md` | Título, `lang`, landmarks, encabezados, violaciones de axe (con colores y ratio medidos por axe), imágenes y `alt`, enlaces, controles con nombre accesible y estados, clicables no enfocables, recorrido con Tab (indicador de foco detectado o no, foco tapado, posible trampa), reflow a 320px, zoom al 200%, text spacing, live regions, diálogos, medios y animaciones | Lista de **candidatos** a verificar |
+| `aria-snapshot.yaml` | Árbol de accesibilidad de Chromium | Comprobar nombre, rol y estado expuestos (DOM/AT tree) |
+| `at-tree-reading.txt` | El mismo árbol en orden de lectura, con palabras de rol al estilo NVDA | **Solo** para saber dónde probar con NVDA. **No es un anuncio**: nunca se cita como «NVDA announces…» |
+| `shots/*.png` | Página, nodos de axe en rojo, cada parada de Tab, reflow-320, zoom-200, text-spacing | Capturas de **trabajo** para revisar. **No son evidencia** de reporte |
+| `results.json` | Todo en bruto | Trazabilidad |
+
+### 2. Exploración dirigida
+Mira las capturas y prueba con el navegador lo que el escaneo no cubre:
+- **Widgets** (menús, acordeones, tabs, combobox, carruseles): Enter, Espacio, flechas, Esc; si cambian `aria-expanded`/`aria-selected`; adónde va el foco.
+- **Diálogos**: si el foco entra, si queda atrapado solo cuando son modales, si Esc los cierra, si el foco vuelve al disparador, y su rol y nombre.
+- **Formularios** (solo validación cliente, sin enviar datos reales): mensajes de error (3.3.1, 3.3.3), su asociación (`aria-describedby`, `aria-invalid`), anuncio (4.1.3) y campos obligatorios.
+- **Contenido en hover o foco** (1.4.13), autoplay y animaciones (2.2.2), tiempo límite (2.2.1), contraste de estados (hover, focus, selected) y contraste no textual (1.4.11).
+
+Para extraer el HTML y el CSS **reales** de un elemento en el estado reproducido:
+```bash
+node inspect_element.js "<URL>" --out <trabajo>/x.png --red "<selector>" [--click "<a>;;<b>"] [--tab-to "<sel>"] [--focus "<sel>"] [--hover "<sel>"] [--width 320] [--zoom 2] [--text-spacing]
+python3 contrast.py '#RRGGBB' '#RRGGBB'
+```
+El HTML que vaya al reporte se formatea según `standing-rules.md` (motor de formatter.org). Si hay transparencia o degradados, **no** calcules a ciegas: investiga el color resultante.
+
+### 3. Triage por checkpoint (antes del listing)
+Para cada candidato y cada CP del alcance:
+1. Lee el checkpoint en `references/checkpoints/index.md`: pasos de prueba, lista canónica de issues y **lo que no es issue**.
+2. Consulta la **Wiki viva** (`core/wiki-approaches.md`) por CP, patrón y cliente. Ante un conflicto, prevalece la Wiki `Approved` del cliente confirmado sobre el material de training. Si choca con WCAG, bloquea y escala.
+3. Aplica `references/training/pautas-training.md`: separar KB y SR, macroissues, BP frente a fallo, *known issues* del SR, etc.
+4. Clasifica por separado:
+   - conformidad: FAIL, NO_FAILURE o UNVERIFIED;
+   - reportabilidad: REPORT, BP_ONLY, EXCLUDE o UNDECIDED.
+
+   Un aviso de axe, incluidas las reglas `best-practice` como `region`, `heading-order` o `landmark-one-main`, **no** es por sí solo un fallo WCAG. Hay que aterrizarlo al problema real.
+5. Lo que **solo** se puede confirmar con NVDA (anuncios, orden de lectura del SR, mensajes de estado) queda **UNVERIFIED (requiere NVDA)**, con los pasos exactos para que el auditor lo compruebe. No se redacta ningún anuncio.
+
+### 4. Salida del testing
+- **Matriz de cobertura**: una línea por CP del alcance con PASS, FAIL, NA o NOT_TESTED, el método (axe, Tab, 320px, inspección DOM, pendiente NVDA…) y las limitaciones. Los CP sin issues llevan una justificación breve, igual que en el ejercicio de training.
+- **Candidatos para listing**: página o sección, componente (nombre entre comillas dobles rectas), problema, CP (y el ID de checkpoint, p. ej. `4.1.2.a`), tipo (CC, SR, KB, Zoom, Other A11y, HTML), severidad propuesta, HTML y CSS reales, otras ocurrencias del mismo problema con la misma solución, referencia de la Wiki o `NO_MATCH`, y qué falta (anuncio NVDA, vídeo o evidencia).
+- Se entregan en el chat o en un archivo de trabajo. **Escribir en la hoja es la fase de listing** y requiere su autorización. La evidencia final solo se captura si se pide y es posible (`core/evidencia-captura.md`).
+- Redacción posterior: estilo común (`core/instructions.md`), guía del cliente y `references/training/issue-examples.md` como banco de ejemplos de contenido (Expected/Actual/Solution/User impact). El **estilo** lo marcan el core y el cliente, no los ejemplos.
+
+---
+
+## Ejecución con subagentes por área (v12.1)
+
+**Cuándo:** si la plataforma permite lanzar subagentes (p. ej. Claude Code), el testing de una URL se reparte **siempre** por áreas. Si no los permite (p. ej. un chat de claude.ai), se ejecutan las mismas áreas en secuencia, en el mismo orden, y se indica en el informe.
+
+### Reparto
+1. **Agente principal, antes de lanzar:** setup confirmado (paso 0) y **un único** `scan.js`. Los subagentes no repiten el escaneo: todos leen la misma carpeta de trabajo.
+2. **Un subagente por área, todos en paralelo:**
+
+| Subagente | CP | Referencia |
+|---|---|---|
+| Keyboard | 2.1.1, 2.1.2, 2.4.3, 2.4.7, 2.4.11, 2.1.4 | `checkpoints/keyboard-contrast-zoom.md` (Keyboard) |
+| Screen Readers | 4.1.2, 1.3.1, 1.3.2, 1.1.1, 2.4.4, 2.4.6, 2.5.3, 4.1.3, 2.4.2 | `checkpoints/screen-reader.md` |
+| Contraste y color | 1.4.3, 1.4.11, 1.4.1 | `checkpoints/keyboard-contrast-zoom.md` (Contrast), `checkpoints/other.md` (1.4.1) |
+| Zoom | 1.4.4, 1.4.10, 1.4.12, 1.3.4 | `checkpoints/keyboard-contrast-zoom.md` (Zoom) |
+| Other A11y | 2.4.1, 1.4.13, 1.4.5, 3.3.x, 3.2.x, 3.1.x, 2.2.x, 2.3.1, 1.3.3, 1.3.5, 2.5.x, 2.4.5, 1.2.x, 1.4.2 | `checkpoints/other.md` |
+
+Con varias URLs en el alcance, se reparte **por área**, no por página: cada subagente recorre todas las URLs de su área para que las OO salgan agrupadas. Si un área no aplica (p. ej. no hay multimedia), su subagente lo justifica brevemente en lugar de omitirla.
+
+### Instrucciones que recibe cada subagente (el encargo debe contenerlas todas)
+- Ruta de la skill, URL o URLs, alcance (incluido y excluido), idioma del sitio y carpeta del escaneo.
+- Sus CP y su archivo de checkpoints. También `training/pautas-training.md` y `core/instructions.md` (principio 1 y mapeo WCAG).
+- **Solo lectura e investigación.** No escribe en hojas, Drive ni Jira; no consulta ni edita la Wiki (de eso se encarga el principal); no captura evidencia final; no envía formularios reales; no pide credenciales.
+- **No redacta anuncios de NVDA.** Lo que dependa del lector queda como `UNVERIFIED (requiere NVDA)`, con los pasos exactos.
+- Puede usar `inspect_element.js` y `contrast.py` para obtener HTML, CSS y ratios reales; nunca los inventa.
+- **Devuelve solo:**
+  - la matriz de sus CP, cada uno con PASS/FAIL/NA/NOT_TESTED/UNVERIFIED, método y justificación breve;
+  - candidatos con: página/sección, componente (entre comillas dobles rectas), problema, CP e ID de checkpoint, tipo, severidad propuesta, HTML y CSS reales, otras apariciones, qué falta (NVDA, vídeo o evidencia) y dudas para la Wiki.
+
+### Consolidación (solo el agente principal)
+1. Une las matrices en una sola, con un solo resultado por CP.
+2. Quita duplicados entre áreas. Un mismo control puede llegar desde Keyboard y desde Screen Readers: se mantienen separados KB (2.1.1) y SR (4.1.2), o se convierten en un macroissue Critical si falla en los dos (`pautas-training.md`).
+3. Agrupa las OO: mismo problema y misma solución. Mira el CP asignado: p. ej. un foco indicado solo con fondo puede llegar desde Keyboard y desde Contraste, pero va a un único CP.
+4. Consulta la Wiki viva por cada candidato (`core/wiki-approaches.md`) y aplica la columna del cliente.
+5. Revisa los resultados contradictorios entre subagentes (p. ej. uno dice que el foco entra en el diálogo y otro que no). Si es posible, el principal lo comprueba él mismo; si no, lo marca como duda. No elige por mayoría.
+6. Entrega la salida del paso 4 (matriz más candidatos). Todo lo que venga después (listing, Reporter, Jira) sigue los gates y permisos de siempre.
+
+**Coste:** es más rápido y deja más limpio el contexto del agente principal, pero gasta más tokens en total, porque cada subagente lee sus referencias y los resultados del escaneo. Se informa del número de subagentes usados.

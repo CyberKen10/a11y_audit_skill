@@ -9,6 +9,8 @@ Este archivo ordena las convenciones de evidencia que ya tiene la biblioteca (`r
 2. **Es técnicamente posible.** Lo es solo si el agente dispone de una ventana real de Chrome **en incógnito** con la página alcanzable (sin login que solo la persona pueda completar, sin bloqueo del sitio) y puede medir o mostrar lo que el issue afirma. Si no dispone de navegador o no puede llegar a la página, **lo dice** y deja la evidencia a la persona auditora.
 3. Si una de las dos falla: no se captura, se informa en una línea (qué issue/fila, qué falta y por qué) y la celda de evidencia queda como estaba.
 
+Las capturas que generan `scripts/scan.js` e `scripts/inspect_element.js` (Chromium headless, sin barra de pestañas ni URL) son **material de trabajo** para el testing, no evidencia de reporte. No se suben a la hoja ni a Jira como evidencia. El HTML y el CSS que extraen sí son datos reales de la página y pueden citarse.
+
 ## 2. Convenciones comunes (cuando el agente sí captura)
 - Ventana real de Chrome **en incógnito**, con el navegador y la **URL visibles**. Nada de capturas recortadas que oculten la barra, ni de imágenes montadas o generadas.
 - **Rectángulo rojo** sobre el componente afectado, **rectángulo rojo** sobre el resultado y **flecha roja** del componente al resultado.
