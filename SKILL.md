@@ -1,14 +1,9 @@
 ---
-name: a11y-audit
-description: >-
-  Coordina auditorías de accesibilidad digital, desde scope, testing y listing
-  hasta A11y Reporter, pre-triage obligatorio, subida autorizada a Jira,
-  triage exhaustivo en Jira, feedback, entrega, BFV, sneak peeks y AI Navigation Score.
-  Úsala también para cualquier fase individual, para auditar una URL y sacar hallazgos
-  candidatos por checkpoint (escaneo axe/teclado/zoom con Playwright) y para consultar
-  la Wiki de approaches o cómo se prueba cada checkpoint.
+name: "a11y-audit"
+description: Coordina auditorías de accesibilidad digital, desde scope, testing y listing hasta A11y Reporter, pre-triage obligatorio, subida autorizada a Jira, triage exhaustivo en Jira, feedback, entrega, BFV, sneak peeks y AI Navigation Score. Úsala también para cualquier fase individual, para auditar una URL y sacar hallazgos candidatos por checkpoint (escaneo axe/teclado/zoom con Playwright) y para consultar la Wiki de approaches o cómo se prueba cada checkpoint.
 ---
-# Auditoría de accesibilidad digital — v12.1
+
+# Auditoría de accesibilidad digital — v12.2
 
 ## Inicio y límites
 0. Antes de cada fase, comprobar actualización mediante `references/core/portable-updates.md` y leer `references/core/standing-rules.md`.
@@ -23,7 +18,7 @@ La carpeta compartida nunca autoriza escribir. Todo post-triage es lectura por d
 |---|---|
 | Iniciar/proyectar auditoría, scope, acceso | `references/workflows/project-setup.md` |
 | Sneak peek, Deliverable o AI Navigation Score | `references/core/standing-rules.md` y, para clasificación, `references/core/ai-navigation-score-manual.txt` |
-| Gestionar evidencias A11y Capture | `references/core/evidencia-captura.md` |
+| Gestionar evidencias A11y Capture (al terminar, subirlas siempre a la carpeta SS de Drive) | `references/core/evidencia-captura.md` |
 | Testing y detección | `references/workflows/testing.md` |
 | Auditar una URL / sacar hallazgos candidatos de una página | `references/workflows/testing.md` (procedimiento v12 con `scripts/scan.js`; con subagentes por área si la plataforma los permite, consolidados por el agente principal), `references/checkpoints/index.md`, `references/training/pautas-training.md` |
 | Cómo se prueba un CP o qué no es issue en un CP | `references/checkpoints/index.md` y el archivo que indique |
@@ -46,3 +41,39 @@ Pre-triage valida mínimos y riesgos evidentes, sin repetir toda la batería té
 
 ## Fuentes y salida
 Consulta Wiki viva por ID/CP/tipo/patrón y verifica estado exacto, columna cliente y condiciones. Usa WCAG normativa para conformidad y políticas para reportabilidad; registra conflictos. Consulta referencias históricas por índice únicamente si sirven para localizar un caso, nunca como sustituto silencioso. En cada fase aplica `references/core/quality-control.md` y reporta ID, alcance, acciones reales, resultado, evidencia, permisos y pendientes. Chat y comentarios internos en español; issues y evidencias según idiomas confirmados del proyecto. Si el usuario dice parar, detente.
+
+## Mantener GitHub al día
+Regla del propietario: cada vez que se cambie esta skill a petición suya, publicar el mismo cambio en el repositorio `CyberKen10/a11y_audit_skill`, rama `main`, con su entrada en `CHANGELOG.md`, para que el repositorio y la skill instalada tengan la misma versión. Antes de publicar, comparar ambas copias y no sobrescribir cambios del repositorio que falten en la instalada: si los hay, preguntar. Si el entorno no permite el push directo a `main`, subirlo a una rama con pull request y avisar. No decir que está publicado sin comprobarlo en el remoto.
+
+## Severidad
+La severidad de un issue es una de estas: Highest, High, Medium, Low, Lowest, Normal o Informative, y se elige según el impacto para el usuario. Un issue de Best Practice (BP) lleva siempre Informative.
+
+En los issues de contraste de color (CC), la severidad se guía por la relación de contraste resultante:
+- Menos de 2.0:1 (hasta 1.99:1): puede ser crítico (Highest).
+- Entre 2.0:1 y 2.99:1: puede ser High.
+- Entre 3.0:1 y 3.99:1: puede ser Medium.
+- 4.0:1 o más: Low.
+
+En un sneak peek, que pide issues High o críticos, un issue de CC solo entra si su relación de contraste queda por debajo de 3.0:1.
+
+## Redacción: el issue habla solo del problema principal
+El título del issue nombra solo el elemento del problema principal: no incluye los elementos de las otras ocurrencias (OO) ni los agrupa con él (por ejemplo, si el problema principal es el botón "+" de "Adultos", el título no dice "Los botones + y -"). Lo mismo vale para la Descripción, los Pasos para reproducir, el Resultado esperado, el Resultado actual (su texto, HTML y CSS), la Solución sugerida y el Impacto de usuario: describen solo el problema principal y no mencionan las OO, no las cuentan ni añaden su descripción ni pasos o soluciones específicos para ellas. El único lugar donde aparecen las OO es la lista "Otras ocurrencias:" al final del Resultado actual ("OO n: ..."), y se entiende que se corrigen con el mismo enfoque que el problema principal. La regla se aplica en el Report, en el Listing (título, descripción y "Solución propuesta"), en el Entregable y en Jira, y se comprueba en pre-triage y en post-triage.
+
+## Redacción: la descripción y el resultado esperado no incluyen detalles de código
+El texto que describe el issue cuenta qué falla y cómo afecta al usuario, sin explicar cómo está programado el elemento. No se escriben frases como "es un elemento div sin rol, tabindex ni nombre accesible", "es un elemento a sin href" o "su texto está en un elemento span que no está asociado". El Resultado esperado sigue la misma regla: dice cómo debe comportarse o anunciarse el elemento, sin nombrar etiquetas, roles ni atributos.
+
+Se aplica a la Descripción, al Resultado esperado y al texto que abre el Resultado actual, antes del bloque HTML, tanto en el Report como en el Listing, el Entregable y Jira.
+
+Esos detalles tienen su sitio: el código real va en los bloques HTML y CSS del Resultado actual, y los elementos o atributos que hay que cambiar van en la Solución sugerida.
+
+Sí se puede decir lo que percibe el usuario o lo que constituye el fallo: que el control no recibe el foco, que no tiene nombre accesible, lo que anuncia el lector de pantalla, o los colores y la relación de contraste. En el Resultado esperado se indican el nombre accesible que debe tener el elemento y el umbral de contraste exacto cuando correspondan. Si el fallo es el propio valor de un nombre accesible, se cita ese valor como texto, sin el atributo.
+
+Descripción:
+- Correcto: El botón de cerrar (X) del formulario "¿Hablamos?" no recibe el foco con la tecla Tab ni se puede activar con el teclado.
+- Incorrecto: El botón de cerrar (X) del formulario "¿Hablamos?" es un elemento div sin tabindex, rol ni nombre accesible, que solo responde al clic.
+
+Resultado esperado:
+- Correcto: El botón de cerrar (X) debe recibir el foco con la tecla Tab y cerrar el formulario "¿Hablamos?" con Enter o Espacio.
+- Incorrecto: El botón de cerrar (X) debe ser un elemento button con aria-label="Cerrar" y tabindex="0".
+
+Esta regla prevalece sobre los ejemplos de otros archivos de la skill que incluyan esos detalles en estos campos, y se comprueba en pre-triage y en post-triage.

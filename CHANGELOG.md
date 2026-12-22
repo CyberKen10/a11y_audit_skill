@@ -1,5 +1,14 @@
 # Changelog de la biblioteca de skills de auditoría
 
+## v12.2 — actualización del 22 dic 2026
+- Cada cambio de la skill se publica también en el repositorio de GitHub. Añadida en SKILL.md.
+- Severidad: valores permitidos, BP siempre Informative y guía por relación de contraste; en un sneak peek, los issues de contraste solo entran por debajo de 3.0:1. Añadida en SKILL.md.
+- El issue habla solo del problema principal: las otras ocurrencias aparecen únicamente en su lista al final del Resultado actual. Añadida en SKILL.md.
+- La Descripción, el Resultado esperado y el texto que abre el Resultado actual no incluyen detalles de código (etiquetas, roles, atributos). Añadida en SKILL.md.
+
+## v12.2 — 21 dic 2026
+- Regla del propietario: después de hacer la evidencia, subir siempre las imágenes terminadas a la carpeta SS del proyecto en Drive (sin tocar los originales, sin duplicar copias del agente, verificando y reportando el enlace). Añadida en core/standing-rules.md, core/evidencia-captura.md (secciones 5 y 7) y en la tabla de SKILL.md.
+
 - Añadido el snippet de consola "Focused element:" para la evidencia de foco visible (core/evidencia-captura.md).
 
 ## v9 — 14 dic 2026
