@@ -77,3 +77,35 @@ Resultado esperado:
 - Incorrecto: El botón de cerrar (X) debe ser un elemento button con aria-label="Cerrar" y tabindex="0".
 
 Esta regla prevalece sobre los ejemplos de otros archivos de la skill que incluyan esos detalles en estos campos, y se comprueba en pre-triage y en post-triage.
+
+## Mensaje de resumen de la auditoría
+Cuando la persona auditora pida el resumen o el mensaje de cierre de una auditoría, entrega el texto en el chat, listo para copiar y pegar, con este formato exacto (en inglés, sin añadir secciones):
+
+```
+Hi Svea and Team,
+I hope you're doing lovely.
+I'm writing to let you know that the audit for <nombre del proyecto> has been completed.
+Below is a summary of the findings.
+All identified issues have been documented under the corresponding EPIC on the A11ySolutions Working Board that Yan created for our use.
+
+Summary of Reported Issues:
+Total issues reported: <total>
+Issues Breakdown by Priority:
+
+* Highest: <n>
+* High: <n>
+* Medium: <n>
+* Low: <n>
+* Informative: <n>
+
+Should you have any questions or require further clarification, please don't hesitate to reach out. We're always happy to help.
+
+Best regards,
+Carla
+```
+
+- El saludo es siempre "Hi Svea and Team,".
+- La palabra "EPIC" va siempre como texto enlazado al epic del proyecto (el de la pestaña Tracker), por ejemplo `[EPIC](https://ilumino.atlassian.net/jira/browse/ASWB-6067)`. Por eso el mensaje se entrega como texto con formato, no dentro de un bloque de código, para que el enlace se copie con el texto.
+- En el desglose por Priority solo se ponen las prioridades que tengan al menos un issue.
+- Los totales salen de la hoja: cuenta los issues reportados en Jira (excluye los descartados, los que están en To verify o Hold y las filas MI que no se subieron). Si un issue no tiene severidad en la hoja, avisa de cuál es y de qué valor usaste.
+- Si falta algún dato (nombre del proyecto, enlace del epic), pregúntalo; no lo inventes.

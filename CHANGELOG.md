@@ -1,6 +1,7 @@
 # Changelog de la biblioteca de skills de auditoría
 
 ## v12.2 — actualización del 22 dic 2026
+- Mensaje de resumen de la auditoría: formato fijo en inglés, saludo "Hi Svea and Team", la palabra EPIC enlazada al epic del Tracker y desglose solo con las prioridades que tienen issues. Añadida en SKILL.md.
 - Cada cambio de la skill se publica también en el repositorio de GitHub. Añadida en SKILL.md.
 - Severidad: valores permitidos, BP siempre Informative y guía por relación de contraste; en un sneak peek, los issues de contraste solo entran por debajo de 3.0:1. Añadida en SKILL.md.
 - El issue habla solo del problema principal: las otras ocurrencias aparecen únicamente en su lista al final del Resultado actual. Añadida en SKILL.md.
