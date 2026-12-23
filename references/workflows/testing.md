@@ -41,6 +41,32 @@ Requiere `playwright` con Chromium. Genera en la carpeta de trabajo, que nunca e
 | `shots/*.png` | Página, nodos de axe en rojo, cada parada de Tab, reflow-320, zoom-200, text-spacing | Capturas de **trabajo** para revisar. **No son evidencia** de reporte |
 | `results.json` | Todo en bruto | Trazabilidad |
 
+### 1b. Control obligatorio: los pasos de cada checkpoint (regla del propietario, 23 dic 2026)
+Antes de explorar, abre los archivos de `references/checkpoints/` y lee la entrada completa de cada CP del alcance. Leer solo `index.md` no cuenta. Cada subagente lee las de sus CP.
+
+Para cada CP, sigue los pasos de "How to test" en la página y anota en la matriz qué pasos se hicieron y qué se observó. El resultado depende de eso:
+
+| Situación | Resultado |
+|---|---|
+| Se hicieron todos los pasos y no hay fallo | PASS |
+| Hay un fallo confirmado | FAIL, aunque falten pasos; se anotan los que faltan |
+| El CP no aplica porque no existe ese tipo de contenido | NA, con el motivo |
+| Los pasos que faltan necesitan NVDA | UNVERIFIED, con los pasos exactos para el auditor |
+| Falta cualquier otro paso | NOT_TESTED, con los pasos que faltan |
+
+- Que axe o un script propio no encuentren nada **no es un PASS**: es solo un paso hecho.
+- Un script propio sirve para ejecutar un paso, no para sustituirlo.
+- Un dato raro en los resultados (un nombre como "0 $0", un salto en el orden del foco, un color dudoso) se evalúa contra su checkpoint. Si no se reporta, se anota como descartado con el motivo.
+- Si no se pueden seguir los pasos de un CP del alcance, se le dice al auditor al entregar.
+
+### 1c. Contenido incrustado (iframes)
+El contenido de los iframes visibles de la página entra en el alcance (formularios, boletines, reproductores, mapas, chats), salvo que el auditor lo excluya. `scan.js` no los prueba a fondo.
+1. Lista los iframes visibles, con su título y su origen.
+2. Prueba dentro de cada uno los mismos CP que en la página: teclado, foco visible, nombres accesibles, contraste (incluidos los placeholders) y validación de formularios.
+3. Si desde la página no se puede acceder al contenido, abre la URL del `src` en una pestaña aparte. Si tampoco se puede, márcalo como NOT_TESTED.
+4. Si el contenido es de un tercero, repórtalo igual e indica de quién es en la descripción; el auditor decide si se mantiene. No lo descartes en silencio.
+5. No envíes formularios reales ni completes suscripciones: solo la validación que no envía datos.
+
 ### 2. Exploración dirigida
 Mira las capturas y prueba con el navegador lo que el escaneo no cubre:
 - **Widgets** (menús, acordeones, tabs, combobox, carruseles): Enter, Espacio, flechas, Esc; si cambian `aria-expanded`/`aria-selected`; adónde va el foco.
@@ -68,7 +94,7 @@ Para cada candidato y cada CP del alcance:
 5. Lo que **solo** se puede confirmar con NVDA (anuncios, orden de lectura del SR, mensajes de estado) queda **UNVERIFIED (requiere NVDA)**, con los pasos exactos para que el auditor lo compruebe. No se redacta ningún anuncio.
 
 ### 4. Salida del testing
-- **Matriz de cobertura**: una línea por CP del alcance con PASS, FAIL, NA o NOT_TESTED, el método (axe, Tab, 320px, inspección DOM, pendiente NVDA…) y las limitaciones. Los CP sin issues llevan una justificación breve, igual que en el ejercicio de training.
+- **Matriz de cobertura**: una línea por CP del alcance con PASS, FAIL, NA, UNVERIFIED o NOT_TESTED, los pasos del checkpoint hechos y los que faltan (paso 1b), el método (axe, Tab, 320px, inspección DOM, pendiente NVDA…), los iframes incluidos y las limitaciones. Los CP sin issues llevan una justificación breve, igual que en el ejercicio de training.
 - **Candidatos para listing**: página o sección, componente (nombre entre comillas dobles rectas), problema, CP (y el ID de checkpoint, p. ej. `4.1.2.a`), tipo (CC, SR, KB, Zoom, Other A11y, HTML), severidad propuesta, HTML y CSS reales, otras ocurrencias del mismo problema con la misma solución, referencia de la Wiki o `NO_MATCH`, y qué falta (anuncio NVDA, vídeo o evidencia).
 - Se entregan en el chat o en un archivo de trabajo. **Escribir en la hoja es la fase de listing** y requiere su autorización. La evidencia final solo se captura si se pide y es posible (`core/evidencia-captura.md`).
 - Redacción posterior: estilo común (`core/instructions.md`), guía del cliente y `references/training/issue-examples.md` como banco de ejemplos de contenido (Expected/Actual/Solution/User impact). El **estilo** lo marcan el core y el cliente, no los ejemplos.
@@ -95,16 +121,16 @@ Con varias URLs en el alcance, se reparte **por área**, no por página: cada su
 
 ### Instrucciones que recibe cada subagente (el encargo debe contenerlas todas)
 - Ruta de la skill, URL o URLs, alcance (incluido y excluido), idioma del sitio y carpeta del escaneo.
-- Sus CP y su archivo de checkpoints. También `training/pautas-training.md` y `core/instructions.md` (principio 1 y mapeo WCAG).
+- Sus CP y su archivo de checkpoints, con la orden de leer la entrada completa de cada CP y seguir sus pasos (paso 1b), también dentro de los iframes visibles (paso 1c). También `training/pautas-training.md` y `core/instructions.md` (principio 1 y mapeo WCAG).
 - **Solo lectura e investigación.** No escribe en hojas, Drive ni Jira; no consulta ni edita la Wiki (de eso se encarga el principal); no captura evidencia final; no envía formularios reales; no pide credenciales.
 - **No redacta anuncios de NVDA.** Lo que dependa del lector queda como `UNVERIFIED (requiere NVDA)`, con los pasos exactos.
 - Puede usar `inspect_element.js` y `contrast.py` para obtener HTML, CSS y ratios reales; nunca los inventa.
 - **Devuelve solo:**
-  - la matriz de sus CP, cada uno con PASS/FAIL/NA/NOT_TESTED/UNVERIFIED, método y justificación breve;
+  - la matriz de sus CP, cada uno con PASS/FAIL/NA/NOT_TESTED/UNVERIFIED, pasos hechos y pendientes, método y justificación breve;
   - candidatos con: página/sección, componente (entre comillas dobles rectas), problema, CP e ID de checkpoint, tipo, severidad propuesta, HTML y CSS reales, otras apariciones, qué falta (NVDA, vídeo o evidencia) y dudas para la Wiki.
 
 ### Consolidación (solo el agente principal)
-1. Une las matrices en una sola, con un solo resultado por CP.
+1. Une las matrices en una sola, con un solo resultado por CP. Rechaza todo PASS que no indique los pasos hechos: pasa a NOT_TESTED o se completa.
 2. Quita duplicados entre áreas. Un mismo control puede llegar desde Keyboard y desde Screen Readers: se mantienen separados KB (2.1.1) y SR (4.1.2), o se convierten en un macroissue Critical si falla en los dos (`pautas-training.md`).
 3. Agrupa las OO: mismo problema y misma solución. Mira el CP asignado: p. ej. un foco indicado solo con fondo puede llegar desde Keyboard y desde Contraste, pero va a un único CP.
 4. Consulta la Wiki viva por cada candidato (`core/wiki-approaches.md`) y aplica la columna del cliente.

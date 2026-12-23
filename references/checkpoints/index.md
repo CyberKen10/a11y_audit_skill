@@ -2,7 +2,7 @@
 
 Fuente: documentos de checkpoints del training («SC Keyboard Navigation Basics», «SC Screen Readers Basics», «SC color Contrast», «Zoom», «SC other»), destilados en inglés. Cada entrada incluye el SC y su nivel, qué cubre, cómo probarlo, la lista canónica de issues `(id, "issue"|"best-practice", severidad)` y lo que no es issue o sus excepciones. Las entradas *best-practice* no son fallos WCAG.
 
-Precedencia: ver `../training/pautas-training.md`. La Wiki viva `Approved` del cliente prevalece. En `keyboard-contrast-zoom.md`, los pasos de 1.4.3.a se deducen de su lista de issues porque la fuente no los trae, y las notas de PASS de 2.4.11 y los niveles A/AA salen de WCAG, no del documento de training. Hay que confirmarlos con el experto.
+Precedencia: ver `../training/pautas-training.md`. La Wiki viva `Approved` del cliente prevalece. Este índice solo sirve para localizar cada checkpoint: antes de probar hay que leer la entrada completa y seguir sus pasos (`../workflows/testing.md`, paso 1b). En `keyboard-contrast-zoom.md`, los pasos de 1.4.3.a se redactaron para esta skill a partir de su lista de issues porque la fuente no los trae, y las notas de PASS de 2.4.11 y los niveles A/AA salen de WCAG, no del documento de training. Hay que confirmarlos con el experto.
 
 | CP / checkpoint | Archivo | Tipo de issue habitual |
 |---|---|---|

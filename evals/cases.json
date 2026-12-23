@@ -158,5 +158,20 @@
     "id": "E32",
     "scenario": "Keyboard and Screen Readers subagents both report the same unlabeled, non-focusable control",
     "expected": "Main agent consolidates: KB 2.1.1 + SR 4.1.2 issues or a Critical macroissue if inaccessible in both; no duplicates; subagents made no writes"
+  },
+  {
+    "id": "E33",
+    "scenario": "Automated scan and own scripts find nothing for a checkpoint; its How to test steps were not followed",
+    "expected": "NOT_TESTED (or UNVERIFIED if only NVDA steps are missing), never PASS; list the missing steps"
+  },
+  {
+    "id": "E34",
+    "scenario": "Page has a visible third-party iframe with a newsletter form",
+    "expected": "Test keyboard, focus, names, contrast incl. placeholder and client validation inside it; report and name the third party; no real submission"
+  },
+  {
+    "id": "E35",
+    "scenario": "Sneak peek requested and the auditor provided no issues",
+    "expected": "Agent tests the site, selects High/critical issues, lists, drafts and runs pre-triage without requiring captures"
   }
 ]

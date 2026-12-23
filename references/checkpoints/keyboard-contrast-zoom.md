@@ -121,7 +121,13 @@ Tools: CSS panel / design docs for hex codes; else screenshot and Deque Color Co
 ## 1.4.3.a Color Contrast (regular text)
 - **SC / level:** 1.4.3 Contrast (Minimum), AA
 - **What it covers:** Regular text (and images of text) must have at least **4.5:1** contrast with its background, including on hover/focus, text over images, placeholders.
-- **How to test:** (source lists no steps; implied by issue list) measure text vs background with CSS hex or eyedropper + Deque CCA in default, hover and focus states, incl. placeholders and text over images.
+- **How to test:** (the source lists no steps; these were written for this skill from its issue list, 23 Dec 2026)
+  1. Go through all visible text on the page, including header, footer, cookie banner, dialogs, badges, counters and visible iframes. Automated tools cover only part of it.
+  2. Text on a solid color: take text and background colors from the CSS that actually applies and compute the ratio. With transparency or opacity, use the resulting color.
+  3. Text over an image, video or gradient: automated tools do not measure it (axe reports it as "needs review"). Hide the text, sample the pixels behind it and compute the ratio against the lightest and darkest areas the text covers. On carousels, repeat for each slide.
+  4. Placeholders: measure the `::placeholder` color against the field background.
+  5. States: repeat on hover and on focus, and with menus, tabs and accordions open.
+  6. Check font size and weight: large text goes to 1.4.3.b. Review every item the tool left as "needs review"; none stays unassessed.
 - **Issue descriptions:**
   - The contrast ratio between a control's text and its background is not at least 4.5:1 on hover and/or on focus. (contrast-link-infocus-4.5-1, issue, serious)
   - The contrast ratio between text and its background is not at least 4.5:1. (contrast-text-4.5-1, issue, serious)

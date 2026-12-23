@@ -1,6 +1,9 @@
 # Changelog de la biblioteca de skills de auditoría
 
 ## v12.2 — actualización del 23 dic 2026
+- Testing: es obligatorio leer la entrada completa de cada checkpoint y seguir sus pasos. No se marca PASS sin anotar los pasos hechos; lo demás queda como NOT_TESTED o UNVERIFIED. Cambiado en workflows/testing.md (paso 1b), checkpoints/index.md y core/quality-control.md.
+- Testing: los iframes visibles se prueban igual que la página, también los de terceros. Añadido en workflows/testing.md (paso 1c).
+- 1.4.3.a: añadidos los pasos de prueba que faltaban, con texto sobre imágenes, placeholders y estados. Cambiado en checkpoints/keyboard-contrast-zoom.md.
 - Sneak peek: el auditor ya no tiene que extraer los issues. El agente prueba el sitio, elige los issues High o críticos, los lista, los redacta y hace el pre-triage. Cambiado en core/standing-rules.md y workflows/testing.md.
 - Pre-triage sin capturas: la falta de captura o vídeo no bloquea el PASS; se exigen los datos que sustentan el fallo. Cambiado en workflows/pre-triage.md y core/standing-rules.md.
 

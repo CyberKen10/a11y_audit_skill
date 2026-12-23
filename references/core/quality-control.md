@@ -9,6 +9,12 @@ Pasa esta lista antes de entregar **cualquier** trabajo (listado, redacción, su
 - [ ] El CSS citado es el que realmente se aplica: no está tachado y pertenece al elemento que falla.
 - [ ] El HTML es del elemento que falla (p. ej. del diálogo, no del control que lo abre).
 
+## Testing
+- [ ] Se leyó la entrada completa de cada checkpoint del alcance, no solo el índice, y se siguieron sus pasos.
+- [ ] Cada PASS indica los pasos hechos; lo que no se siguió está como NOT_TESTED o UNVERIFIED.
+- [ ] Se probaron los iframes visibles o se marcaron como NOT_TESTED.
+- [ ] Todo candidato descartado está anotado con su motivo.
+
 ## Redacción
 - [ ] Se confirmó cliente, idioma del reporte y del sitio, política de evidencia OO, y se aplicó su guía de `references/client-guidelines/<cliente>/` (o se dijo que no existe y se usó el estilo común).
 - [ ] Comillas dobles rectas en todos los nombres de elementos.
