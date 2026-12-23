@@ -37,7 +37,7 @@ En un sneak peek no se comprueban todos los checkpoints, solo los que más issue
 | Zoom | 1.4.4, 1.4.10 |
 | Otros | 2.2.2, 3.3.1 |
 
-- En estos checkpoints se siguen todos los pasos (paso 1b), también en los iframes visibles (paso 1c).
+- En estos checkpoints se siguen todos los pasos (paso 1b), también en los iframes visibles (paso 1c) y con los componentes abiertos o con algo seleccionado (paso 1d).
 - Los demás no se prueban ni aparecen como NOT_TESTED: la matriz dice "fuera del alcance del sneak peek".
 - Si aparece por casualidad un issue High o Highest de otro checkpoint, se lista igual, sin buscar más de ese checkpoint.
 - Los issues Medium o inferiores no se listan ni se redactan; se anotan en los descartados con una línea.
@@ -83,6 +83,14 @@ El contenido de los iframes visibles de la página entra en el alcance (formular
 3. Si desde la página no se puede acceder al contenido, abre la URL del `src` en una pestaña aparte. Si tampoco se puede, márcalo como NOT_TESTED.
 4. Si el contenido es de un tercero, repórtalo igual e indica de quién es en la descripción; el auditor decide si se mantiene. No lo descartes en silencio.
 5. No envíes formularios reales ni completes suscripciones: solo la validación que no envía datos.
+
+### 1d. Componentes abiertos y elementos seleccionados (regla del propietario, 23 dic 2026)
+Probar la página en su estado inicial no basta. En cada CP del alcance:
+1. **Zoom y reflow (1.4.4 y 1.4.10):** repite la prueba con cada desplegable, menú, calendario, popup y diálogo abierto. Desplázate hasta el final y comprueba que se alcanza el último control (por ejemplo, "Cargar más fechas") y el de cerrar.
+2. **Contraste (1.4.3):** mide también el texto de lo que está seleccionado o activo: un rango de fechas elegido, la opción marcada, la pestaña activa y la página actual.
+3. Anota en la matriz qué componentes se abrieron y qué se seleccionó. Si falta alguno, el CP no es PASS: queda como NOT_TESTED con lo que falta.
+
+No envíes formularios ni completes reservas para llegar a un estado.
 
 ### 2. Exploración dirigida
 Mira las capturas y prueba con el navegador lo que el escaneo no cubre:
@@ -138,7 +146,7 @@ Con varias URLs en el alcance, se reparte **por área**, no por página: cada su
 
 ### Instrucciones que recibe cada subagente (el encargo debe contenerlas todas)
 - Ruta de la skill, URL o URLs, alcance (incluido y excluido), idioma del sitio y carpeta del escaneo.
-- Sus CP y su archivo de checkpoints, con la orden de leer la entrada completa de cada CP y seguir sus pasos (paso 1b), también dentro de los iframes visibles (paso 1c). También `training/pautas-training.md` y `core/instructions.md` (principio 1 y mapeo WCAG).
+- Sus CP y su archivo de checkpoints, con la orden de leer la entrada completa de cada CP y seguir sus pasos (paso 1b), también dentro de los iframes visibles (paso 1c) y con los componentes abiertos o con algo seleccionado (paso 1d). También `training/pautas-training.md` y `core/instructions.md` (principio 1 y mapeo WCAG).
 - **Solo lectura e investigación.** No escribe en hojas, Drive ni Jira; no consulta ni edita la Wiki (de eso se encarga el principal); no captura evidencia final; no envía formularios reales; no pide credenciales.
 - **No redacta anuncios de NVDA.** Lo que dependa del lector queda como `UNVERIFIED (requiere NVDA)`, con los pasos exactos.
 - Puede usar `inspect_element.js` y `contrast.py` para obtener HTML, CSS y ratios reales; nunca los inventa.

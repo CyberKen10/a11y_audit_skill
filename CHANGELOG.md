@@ -1,6 +1,7 @@
 # Changelog de la biblioteca de skills de auditoría
 
 ## v12.2 — actualización del 23 dic 2026
+- Testing: el zoom, el reflow y el contraste se prueban también con los componentes abiertos y con elementos seleccionados (fechas, opciones, pestañas). Añadido en workflows/testing.md (paso 1d) y en 1.4.3, 1.4.4 y 1.4.10 de checkpoints/keyboard-contrast-zoom.md.
 - Sneak peek: solo se comprueban los checkpoints que más issues High o Highest dan (2.1.1, 2.1.2, 2.4.3, 2.4.7, 4.1.2, 1.3.1, 1.3.2, 1.1.1, 2.4.6, 1.4.3, 1.4.4, 1.4.10, 2.2.2 y 3.3.1). Una auditoría completa los comprueba todos. Añadido en workflows/testing.md (paso 0b) y core/standing-rules.md.
 - Testing: es obligatorio leer la entrada completa de cada checkpoint y seguir sus pasos. No se marca PASS sin anotar los pasos hechos; lo demás queda como NOT_TESTED o UNVERIFIED. Cambiado en workflows/testing.md (paso 1b), checkpoints/index.md y core/quality-control.md.
 - Testing: los iframes visibles se prueban igual que la página, también los de terceros. Añadido en workflows/testing.md (paso 1c).

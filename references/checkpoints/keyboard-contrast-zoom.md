@@ -128,6 +128,7 @@ Tools: CSS panel / design docs for hex codes; else screenshot and Deque Color Co
   4. Placeholders: measure the `::placeholder` color against the field background.
   5. States: repeat on hover and on focus, and with menus, tabs and accordions open.
   6. Check font size and weight: large text goes to 1.4.3.b. Review every item the tool left as "needs review"; none stays unassessed.
+  7. Measure the text of selected and current states too: a selected date range, the checked option, the active tab, the current page.
 - **Issue descriptions:**
   - The contrast ratio between a control's text and its background is not at least 4.5:1 on hover and/or on focus. (contrast-link-infocus-4.5-1, issue, serious)
   - The contrast ratio between text and its background is not at least 4.5:1. (contrast-text-4.5-1, issue, serious)
@@ -141,7 +142,7 @@ Tools: CSS panel / design docs for hex codes; else screenshot and Deque Color Co
 ## 1.4.3.b Color Contrast (large text)
 - **SC / level:** 1.4.3 Contrast (Minimum), AA
 - **What it covers:** Large text must have at least **3:1** contrast. Large = at least **18pt**, OR **14pt and bold**. px ≠ pt: 14pt = 19px = 1.2em = 120%; 18pt = 24px = 1.5em = 150%.
-- **How to test:** Determine computed font size/weight, classify as large, then measure as in 1.4.3.a against 3:1 (default, hover, focus, over images).
+- **How to test:** Determine computed font size/weight, classify as large, then measure as in 1.4.3.a against 3:1 (default, hover, focus, selected, over images).
 - **Issue descriptions:**
   - The contrast ratio between a control's large text and its background is not at least 3:1 on hover and/or on focus. (contrast-link-infocus-3-1, issue, serious)
   - The contrast ratio between large text and its background is not at least 3:1. (contrast-text-3-1, issue, serious)
@@ -224,6 +225,7 @@ Viewport sizing (all three checkpoints): Chrome/Edge DevTools — dock Inspect p
   3. Compare: text resizes to 200%, and all content and functionality remain available.
   4. If something fails: Browser 2 back to 100%, chrome://settings/fonts, Font size **16 → 32**, compare again.
   5. If EITHER test passes, the checkpoint passes.
+  6. Repeat with every dropdown, menu, date picker, popup and dialog open. Scroll each one to the end and confirm that its last control and its close button can be reached.
 - **Issue descriptions:**
   - The ability to pinch the screen to zoom has been disabled. (resize-pinch-to-zoom-disabled, issue, serious)
   - Content is lost, clipped, or obscured when the page is zoomed to 200%. (resize-text-content-lost, issue, serious)
@@ -243,6 +245,7 @@ Viewport sizing (all three checkpoints): Chrome/Edge DevTools — dock Inspect p
   1. Chrome, actual size with site CSS (no zoom, magnification or user CSS).
   2. Set viewport to one of: 320×256 at 100%; OR 640×512 then zoom 200%; OR 1280×1024 then zoom 400%. Resize at 100% BEFORE zooming.
   3. Confirm each piece of "content" can be read without scrolling in more than one direction at a time.
+  4. Repeat with every dropdown, menu, date picker, popup and dialog open. Scroll each one to the end and confirm that its last control and its close button can be reached.
 - **Issue descriptions:**
   - Content does not reflow to fit horizontally within the viewport when the page is adjusted to an equivalent width of 320px. (content-horizontal-scroll, issue, serious)
   - Information or functionality is lost due to overlapping content when the page is adjusted to an equivalent width of 320px. (content-reflow-content-lost, issue, serious)
