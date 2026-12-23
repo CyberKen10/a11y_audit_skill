@@ -24,7 +24,7 @@ Se usa cuando el auditor pide «audita esta página», «saca los hallazgos de <
   - idioma del sitio y del reporte;
   - cliente y columna de la Wiki.
 - El sitio debe ser alcanzable desde el entorno. Si hace falta login, VPN o hay bloqueo, dilo y registra el CP como NOT_TESTED. Nunca pidas credenciales en el chat.
-- **Sneak peek:** el auditor extrae los issues él mismo (`standing-rules.md`). **No ejecutes este procedimiento en un sneak peek** salvo orden explícita.
+- **Sneak peek:** el auditor no tiene que extraer los issues (`standing-rules.md`). Ejecuta este procedimiento completo, elige los issues High o críticos y sigue con listing, redacción y pre-triage. Si el auditor envía issues propios, úsalos y distingue su origen.
 
 ### 1. Escaneo automatizado (candidatos)
 ```bash

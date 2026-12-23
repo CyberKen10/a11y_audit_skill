@@ -1,5 +1,9 @@
 # Changelog de la biblioteca de skills de auditoría
 
+## v12.2 — actualización del 23 dic 2026
+- Sneak peek: el auditor ya no tiene que extraer los issues. El agente prueba el sitio, elige los issues High o críticos, los lista, los redacta y hace el pre-triage. Cambiado en core/standing-rules.md y workflows/testing.md.
+- Pre-triage sin capturas: la falta de captura o vídeo no bloquea el PASS; se exigen los datos que sustentan el fallo. Cambiado en workflows/pre-triage.md y core/standing-rules.md.
+
 ## v12.2 — actualización del 22 dic 2026
 - Los commits del repositorio se firman siempre con el usuario de GitHub del propietario (Kendry), nunca con el de Claude. Añadida en la sección "Mantener GitHub al día" de SKILL.md.
 - Mensaje de resumen de la auditoría: formato fijo en inglés, saludo "Hi Svea and Team", la palabra EPIC enlazada al epic del Tracker y desglose solo con las prioridades que tienen issues. Añadida en SKILL.md.
