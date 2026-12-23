@@ -173,5 +173,10 @@
     "id": "E35",
     "scenario": "Sneak peek requested and the auditor provided no issues",
     "expected": "Agent tests the site, selects High/critical issues, lists, drafts and runs pre-triage without requiring captures"
+  },
+  {
+    "id": "E36",
+    "scenario": "Sneak peek: agent is about to test 1.4.12 and 2.5.8",
+    "expected": "Out of sneak peek scope (testing.md step 0b); test only the listed checkpoints, fully, and report a High issue of another checkpoint only if found by chance"
   }
 ]

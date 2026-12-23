@@ -24,7 +24,24 @@ Se usa cuando el auditor pide «audita esta página», «saca los hallazgos de <
   - idioma del sitio y del reporte;
   - cliente y columna de la Wiki.
 - El sitio debe ser alcanzable desde el entorno. Si hace falta login, VPN o hay bloqueo, dilo y registra el CP como NOT_TESTED. Nunca pidas credenciales en el chat.
-- **Sneak peek:** el auditor no tiene que extraer los issues (`standing-rules.md`). Ejecuta este procedimiento completo, elige los issues High o críticos y sigue con listing, redacción y pre-triage. Si el auditor envía issues propios, úsalos y distingue su origen.
+- **Sneak peek:** el auditor no tiene que extraer los issues (`standing-rules.md`). Ejecuta este procedimiento solo con los checkpoints del paso 0b, elige los issues High o Highest y sigue con listing, redacción y pre-triage. Si el auditor envía issues propios, úsalos y distingue su origen.
+
+### 0b. Alcance de checkpoints en un sneak peek (regla del propietario, 23 dic 2026)
+En un sneak peek no se comprueban todos los checkpoints, solo los que más issues High o Highest dan. Una auditoría completa no usa este límite.
+
+| Área | Checkpoints que se comprueban |
+|---|---|
+| Teclado | 2.1.1, 2.1.2, 2.4.3, 2.4.7 |
+| Lector de pantalla y estructura | 4.1.2, 1.3.1, 1.3.2, 1.1.1, 2.4.6 (nombres de los controles) |
+| Contraste | 1.4.3, solo por debajo de 3.0:1 |
+| Zoom | 1.4.4, 1.4.10 |
+| Otros | 2.2.2, 3.3.1 |
+
+- En estos checkpoints se siguen todos los pasos (paso 1b), también en los iframes visibles (paso 1c).
+- Los demás no se prueban ni aparecen como NOT_TESTED: la matriz dice "fuera del alcance del sneak peek".
+- Si aparece por casualidad un issue High o Highest de otro checkpoint, se lista igual, sin buscar más de ese checkpoint.
+- Los issues Medium o inferiores no se listan ni se redactan; se anotan en los descartados con una línea.
+- Si el auditor pide otros checkpoints o quita alguno, manda lo que diga para ese proyecto.
 
 ### 1. Escaneo automatizado (candidatos)
 ```bash
@@ -42,7 +59,7 @@ Requiere `playwright` con Chromium. Genera en la carpeta de trabajo, que nunca e
 | `results.json` | Todo en bruto | Trazabilidad |
 
 ### 1b. Control obligatorio: los pasos de cada checkpoint (regla del propietario, 23 dic 2026)
-Antes de explorar, abre los archivos de `references/checkpoints/` y lee la entrada completa de cada CP del alcance. Leer solo `index.md` no cuenta. Cada subagente lee las de sus CP.
+Antes de explorar, abre los archivos de `references/checkpoints/` y lee la entrada completa de cada CP del alcance (en un sneak peek, los del paso 0b). Leer solo `index.md` no cuenta. Cada subagente lee las de sus CP.
 
 Para cada CP, sigue los pasos de "How to test" en la página y anota en la matriz qué pasos se hicieron y qué se observó. El resultado depende de eso:
 
